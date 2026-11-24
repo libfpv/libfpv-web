@@ -30,3 +30,16 @@ A game with `hosted: true` in `src/data/games.ts` (RDR2) is distributed only her
 - **Locally:** `LIBFPV_DOWNLOADS_DIR` defaults to `data/downloads` (gitignored). Put a build there, for example with rdr2-fpv's `tools/package.sh data/downloads/rdr2`; `npm run dev` then serves the ZIP through `src/app/downloads`.
 - **In production:** `LIBFPV_DOWNLOADS` in `.env` is the folder with the builds, mounted read-only into the container.
 
+## View and download counters
+
+Each game's page, card and home-page row shows its views (👁) and downloads (cards read them all at once from `GET /api/stats`), kept in `data/stats/counters.json` (`LIBFPV_STATS_DIR`, gitignored; `src/lib/stats.ts`):
+
+```json
+{ "rdr2": { "views": 120, "downloads": 31, "files": { "rdr2-fpv.zip": 31 } } }
+```
+
+- **A view** is a page load: the page `POST`s `/api/games/<id>/view` from the browser, and shows the counters it answers with.
+- **A download** is a request to `/downloads/<id>/<file>`, every game's download link. It counts, then serves a hosted ZIP or redirects to the file on the mod's latest GitHub release. A ranged request that doesn't start at byte 0 (a resumed download) isn't counted again.
+
+`docker-compose.yml` bind-mounts `./data/stats`: create it first, writable by the container's user. If it isn't writable, the counters still work but only in memory (logged once) and reset on restart.
+
