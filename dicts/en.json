@@ -60,6 +60,18 @@
     "metaTitle": "Games with an FPV drone | libfpv",
     "description": "Every game here is a libfpv mod: the same real Betaflight quad, hooked into that game's own world. Pick one for its downloads, gallery, keys and what it needs to run."
   },
+  "community": {
+    "title": "Made by the community",
+    "description": "Mods other people built with libfpv, flying the same Betaflight drone in their own favorite games.",
+    "warning": "<strong>Not affiliated with libfpv.</strong> These mods are made and maintained by their authors, not by libfpv or its maintainer Hammerill. They aren't reviewed or supported here: download them at your own risk, and take questions and bug reports to their authors.",
+    "game": "Game",
+    "download": "Download",
+    "source": "Source",
+    "media": "Media",
+    "author": "Author",
+    "by": "by",
+    "add": "Built your own libfpv mod? Add it to the list on <link>libfpv-games</link>."
+  },
   "counters": {
     "label": "Page views and downloads",
     "views": "{count, plural, one {# view} other {# views}}",
@@ -371,7 +383,7 @@
       },
       "github": {
         "title": "Every line on GitHub",
-        "body": "The library and its patches to Betaflight and SimITL are public. So are all of today's game mods."
+        "body": "The library and its patches to Betaflight and SimITL are public. So are most of the game mods: their pages link the source."
       },
       "license": {
         "title": "GPL-3.0, with MIT parts",
@@ -379,13 +391,13 @@
       },
       "integration": {
         "title": "Open to every integration",
-        "body": "A plain C API, documented inline, loads from any engine or mod loader. Bring a drone to your favourite game, and share it however you like."
+        "body": "A plain C API, documented inline, loads from any engine or mod loader. Bring a drone to your favorite game, and share it however you like."
       }
     }
   },
   "modders": {
     "eyebrow": "For modders",
-    "title": "Give your favourite game a drone.",
+    "title": "Give your favorite game a drone.",
     "description": "libfpv has no renderer of its own and a plain C API, so it loads from any engine or mod loader. The game supplies collision and draws the result; libfpv does everything else.",
     "steps": {
       "radio": {

@@ -6,6 +6,7 @@ import { games, type Game } from "@/data/games";
 import { Link } from "@/navigation";
 import { cn } from "@/lib/utils";
 import Reveal from "@/components/reveal";
+import CommunityMods from "@/components/community-mods";
 import { features } from "@/components/features";
 import { GameTags, Screen } from "@/components/game-bits";
 import GameCounters from "@/components/game-counters";
@@ -165,6 +166,7 @@ export default function Games() {
           {games.map((g, i) => (
             <GameRow key={g.id} game={g} index={i} />
           ))}
+          <CommunityMods />
           <NextGame />
         </div>
       </div>
