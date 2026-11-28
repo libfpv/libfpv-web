@@ -10,6 +10,7 @@ import Footer from "@/components/footer";
 import Reveal from "@/components/reveal";
 import { FeedBackdrop, GameCard } from "@/components/game-bits";
 import { NextGame } from "@/components/games";
+import CommunityMods from "@/components/community-mods";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -75,6 +76,7 @@ export default async function GamesPage({ params }: Props) {
                 </Reveal>
               ))}
             </div>
+            <CommunityMods className="mt-16 lg:mt-24" />
             <div className="mt-16 lg:mt-24">
               <NextGame />
             </div>
