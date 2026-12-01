@@ -161,7 +161,11 @@
         "portalBlue": "Tirer le portail bleu",
         "portalOrange": "Tirer le portail orange",
         "use": "Utiliser<nbsp></nbsp>: appuyer sur le bouton visé par le drone",
-        "grab": "Accrocher ou lâcher un cube sous le drone"
+        "grab": "Accrocher ou lâcher un cube sous le drone",
+        "launchCar": "Lancer le drone, y revenir depuis votre voiture, le ranger",
+        "backCar": "Revenir à votre voiture, le drone reste en vol",
+        "moveCar": "Amener votre voiture au drone et finir le vol",
+        "replayPause": "Replay<nbsp></nbsp>: lecture ou pause, en volant dedans"
       }
     },
     "more": {
@@ -270,6 +274,21 @@
       "requirements": [
         "Red Dead Redemption 2 sur PC (Steam, Epic ou Rockstar Launcher), mode histoire",
         "ScriptHookRDR2 d’Alexander Blade, avec son chargeur ASI",
+        "Windows 10 ou 11"
+      ]
+    },
+    "beamng": {
+      "subtitle": "Votre propre conduite, vue d’en haut",
+      "pitch": "Le drone décolle devant votre voiture. Survolez librement la carte, ou lancez un replay et suivez les dérapages que vous avez enchaînés sur la route côtière il y a une heure.",
+      "highlights": [
+        "Volez dans les replays de votre propre conduite<nbsp></nbsp>: suivez vos trajets passés depuis les airs, mettez-les en pause et volez dans le temps figé",
+        "Décollez de votre voiture et poursuivez-la sur la route<nbsp></nbsp>: le drone heurte tous les véhicules, même ceux des replays, ainsi que le relief et les bâtiments du niveau",
+        "Le pilote se tient à la portière conducteur de votre voiture<nbsp></nbsp>: la vue du pilote, la portée vidéo et la flèche de retour de l’OSD partent de là",
+        "L’eau noie les hélices, et Y amène votre voiture juste sous le drone, pour repartir de là où vous avez volé"
+      ],
+      "requirements": [
+        "BeamNG.drive 0.40 sur PC (Steam)",
+        "Rien d’autre à installer<nbsp></nbsp>: le ZIP contient le mod et le programme du drone, libfpv compris",
         "Windows 10 ou 11"
       ]
     }

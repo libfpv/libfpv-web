@@ -161,7 +161,11 @@
         "portalBlue": "Fire the blue portal",
         "portalOrange": "Fire the orange portal",
         "use": "Use: press the button the drone looks at",
-        "grab": "Grab or drop a cube under the drone"
+        "grab": "Grab or drop a cube under the drone",
+        "launchCar": "Launch the drone, back to it from your car, put it away",
+        "backCar": "Back to your car, the drone left flying",
+        "moveCar": "Move your car to the drone, ending the flight",
+        "replayPause": "Replay: play or pause, while flying in one"
       }
     },
     "more": {
@@ -270,6 +274,21 @@
       "requirements": [
         "Red Dead Redemption 2 on PC (Steam, Epic or Rockstar Launcher), story mode",
         "ScriptHookRDR2 by Alexander Blade, with its ASI loader",
+        "Windows 10 or 11"
+      ]
+    },
+    "beamng": {
+      "subtitle": "Your own driving, from above",
+      "pitch": "The drone takes off in front of your car. Fly the map freely, or play back a replay and chase the drifts you pulled on the coast road an hour ago.",
+      "highlights": [
+        "Fly inside replays of your own driving: follow your past runs from the air, pause them and fly around frozen time",
+        "Launch from your car and chase it down the road: the drone hits every vehicle, replayed ones too, and the level's terrain and buildings",
+        "The pilot stands by your car's driver's door: the line of sight view, the video range and the OSD's home arrow are from there",
+        "Water drowns the props, and Y moves your car right under the drone, so you drive off from wherever you flew"
+      ],
+      "requirements": [
+        "BeamNG.drive 0.40 on PC (Steam)",
+        "Nothing else to install: the ZIP has the mod and the drone's program, libfpv included",
         "Windows 10 or 11"
       ]
     }

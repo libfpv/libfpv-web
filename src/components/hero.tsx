@@ -32,8 +32,11 @@ export default function Hero({ stars }: { stars: number | null }) {
   const [staticBurst, setStaticBurst] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const cycle = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const switchTo = useCallback((next: number | "next") => {
+    // any switch, automatic or picked by hand, cancels the pending hop
+    clearTimeout(cycle.current);
     setStaticBurst(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
@@ -42,13 +45,13 @@ export default function Hero({ stars }: { stars: number | null }) {
     }, STATIC_MS);
   }, []);
 
-  // channel hopping
+  // channel hopping: each channel gets a full CYCLE_MS from when it comes on
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
-    const id = setInterval(() => switchTo("next"), CYCLE_MS);
-    return () => clearInterval(id);
-  }, [switchTo]);
+    cycle.current = setTimeout(() => switchTo("next"), CYCLE_MS);
+    return () => clearTimeout(cycle.current);
+  }, [idx, switchTo]);
 
   // flight timer
   useEffect(() => {
@@ -207,7 +210,10 @@ export default function Hero({ stars }: { stars: number | null }) {
                   active ? "border-white/75 bg-white/75 text-black" : "border-white/25 bg-black/30 text-white/70 hover:border-white/60 hover:text-white",
                 )}
               >
-                {g.channel} · {g.title}
+                {g.channel} ·{" "}
+                {/* short names on phones keep the dial to a few rows as games are added */}
+                <span className="sm:hidden">{g.short}</span>
+                <span className="hidden sm:inline">{g.title}</span>
               </button>
             );
           })}
