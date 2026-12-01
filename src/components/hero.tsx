@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ArrowDown, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -21,6 +21,114 @@ function pad(n: number) {
   return n.toString().padStart(2, "0");
 }
 
+/** Screens wide enough for the clip's blurred side fill (Tailwind's md). */
+const WIDE = "(min-width: 768px)";
+
+function useWide() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(WIDE);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
+}
+
+/** The current channel's clip, starting (and looping back) at `start`. */
+function Feed({
+  media,
+  start,
+  className,
+  videoRef,
+}: {
+  media: string;
+  start: number;
+  className?: string;
+  videoRef?: (v: HTMLVideoElement | null) => void;
+}) {
+  // Clips with a heroStart skip their first seconds, also when they loop.
+  const seekToStart = (v: HTMLVideoElement) => {
+    if (start > 0 && v.currentTime < start) v.currentTime = start;
+  };
+  return (
+    <video
+      ref={videoRef}
+      className={className}
+      autoPlay
+      muted
+      loop={start === 0}
+      playsInline
+      onLoadedMetadata={(e) => seekToStart(e.currentTarget)}
+      onEnded={(e) => {
+        e.currentTarget.currentTime = start;
+        void e.currentTarget.play();
+      }}
+      poster={`/games/${media}.jpg`}
+    >
+      <source src={`/games/${media}.webm`} type="video/webm" />
+      <source src={`/games/${media}.mp4`} type="video/mp4" />
+    </video>
+  );
+}
+
+/**
+ * The wide screen's sides: the feed's own frames painted small on a canvas and
+ * blurred, so they never drift from the clip in the middle (a second <video>
+ * would). Until the first frame, the poster stands in.
+ */
+function FeedFill({ video, poster }: { video: HTMLVideoElement | null; poster: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [painted, setPainted] = useState(false);
+
+  useEffect(() => {
+    const c = canvas.current;
+    const ctx = c?.getContext("2d");
+    if (!video || !c || !ctx) return;
+    setPainted(false);
+    let stop = false;
+    let rvfc = 0;
+    let raf = 0;
+    const paint = () => {
+      if (video.readyState < 2 || !video.videoWidth) return;
+      // the middle 16:9 band of the 4:3 clip, like the screen around it
+      const h = (video.videoWidth * 9) / 16;
+      ctx.drawImage(video, 0, (video.videoHeight - h) / 2, video.videoWidth, h, 0, 0, c.width, c.height);
+      setPainted(true);
+    };
+    const hasRvfc = "requestVideoFrameCallback" in video;
+    const loop = () => {
+      if (stop) return;
+      paint();
+      if (hasRvfc) rvfc = video.requestVideoFrameCallback(loop);
+      else raf = requestAnimationFrame(loop);
+    };
+    loop();
+    // a seek (heroStart, looping back) can land while the video is paused
+    video.addEventListener("seeked", paint);
+    return () => {
+      stop = true;
+      if (hasRvfc) video.cancelVideoFrameCallback(rvfc);
+      cancelAnimationFrame(raf);
+      video.removeEventListener("seeked", paint);
+    };
+  }, [video]);
+
+  return (
+    <div aria-hidden className="absolute inset-0 scale-110 opacity-55 blur-2xl saturate-[1.15]">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a blurred poster */}
+      <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <canvas
+        ref={canvas}
+        width={64}
+        height={36}
+        className={cn("absolute inset-0 h-full w-full object-cover transition-opacity", painted ? "opacity-100" : "opacity-0")}
+      />
+    </div>
+  );
+}
+
 /**
  * The page opens as if you put the goggles on: a game's FPV feed full-screen,
  * analog noise, a Betaflight-style OSD around the edges. The feed hops
@@ -31,6 +139,8 @@ export default function Hero({ stars }: { stars: number | null }) {
   const [idx, setIdx] = useState(0);
   const [staticBurst, setStaticBurst] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const wide = useWide();
+  const [video, setVideo] = useState<HTMLVideoElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const cycle = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -63,36 +173,23 @@ export default function Hero({ stars }: { stars: number | null }) {
   const start = current.heroStart ?? 0;
   const media = current.heroMedia ?? current.media;
 
-  // Clips with a heroStart skip their first seconds, also when they loop.
-  const seekToStart = (v: HTMLVideoElement) => {
-    if (start > 0 && v.currentTime < start) v.currentTime = start;
-  };
-
   const volts = Math.max(13.8, 16.6 - seconds * 0.004).toFixed(1);
   const speed = 38 + Math.round(Math.sin(seconds / 2) * 14 + 14);
   const alt = 12 + Math.round(Math.cos(seconds / 3) * 6 + 6);
 
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-black text-white">
-      {/* the feed */}
-      <div className="absolute inset-0 -z-20">
-        <video
+      {/* the feed: full-bleed on phones. On wider screens the 4:3 clip stays
+          whole in the middle, its edges fading into a blurred copy of itself. */}
+      <div className="absolute inset-0 -z-20 flex justify-center">
+        {wide && <FeedFill key={`${current.id}-fill`} video={video} poster={`/games/${media}.jpg`} />}
+        <Feed
           key={current.id}
-          className="h-full w-full scale-105 object-cover opacity-55 blur-[1.5px] saturate-[1.15]"
-          autoPlay
-          muted
-          loop={start === 0}
-          playsInline
-          onLoadedMetadata={(e) => seekToStart(e.currentTarget)}
-          onEnded={(e) => {
-            e.currentTarget.currentTime = start;
-            void e.currentTarget.play();
-          }}
-          poster={`/games/${media}.jpg`}
-        >
-          <source src={`/games/${media}.webm`} type="video/webm" />
-          <source src={`/games/${media}.mp4`} type="video/mp4" />
-        </video>
+          media={media}
+          start={start}
+          videoRef={setVideo}
+          className="h-full w-full scale-105 object-cover opacity-55 blur-[1.5px] saturate-[1.15] md:relative md:aspect-[4/3] md:w-auto md:max-w-none md:shrink-0 md:scale-100 md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        />
       </div>
 
       {/* goggles: noise, scanlines, rolling line, vignette, darkening */}

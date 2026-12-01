@@ -123,7 +123,8 @@
       "betaflight": "справжня прошивка Betaflight",
       "web": "працює у браузері",
       "source": "збирається з коду",
-      "number": "з {count} ігор libfpv"
+      "number": "з {count} ігор libfpv",
+      "channel": "канал VTX"
     },
     "play": {
       "eyebrow": "Літайте зараз",
