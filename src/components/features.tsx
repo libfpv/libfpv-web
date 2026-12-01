@@ -61,7 +61,7 @@ export function featuresFor(game: Game) {
 export const features: Feature[] = [
   { id: "betaflight", icon: Cpu, wide: true },
   { id: "radio", icon: Gamepad2 },
-  { id: "stand-in", icon: UserRound, wide: true, notes: ["gtaiv"] },
+  { id: "stand-in", icon: UserRound, wide: true, pending: ["beamng"], notes: ["gtaiv"] },
   { id: "pilot-view", icon: Footprints },
   { id: "video", icon: Tv, wide: true, pending: ["portal2"] },
   { id: "wind", icon: Wind },

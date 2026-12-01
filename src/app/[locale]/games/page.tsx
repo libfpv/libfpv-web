@@ -60,7 +60,10 @@ export default async function GamesPage({ params }: Props) {
                   href={`/games/${g.id}`}
                   className="rounded-full border border-white/25 bg-black/30 px-3 py-1 font-osd text-base uppercase tracking-wider text-white/70 transition hover:border-white/60 hover:text-white"
                 >
-                  {g.channel} · {g.title}
+                  {g.channel} ·{" "}
+                  {/* short names on phones keep the dial to a few rows as games are added */}
+                  <span className="sm:hidden">{g.short}</span>
+                  <span className="hidden sm:inline">{g.title}</span>
                 </Link>
               ))}
             </div>
@@ -69,9 +72,14 @@ export default async function GamesPage({ params }: Props) {
 
         <section className="relative py-20 lg:py-28">
           <div className="container">
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Two or three to a row; a last row that isn't full is centered, whatever the count. */}
+            <div className="flex flex-wrap justify-center gap-6">
               {games.map((g, i) => (
-                <Reveal key={g.id} delay={(i % 3) * 80}>
+                <Reveal
+                  key={g.id}
+                  delay={(i % 3) * 80}
+                  className="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+                >
                   <GameCard game={g} />
                 </Reveal>
               ))}
