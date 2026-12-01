@@ -11,7 +11,7 @@ import type { Game } from "@/data/games";
  * A mod's release pipeline uploads three files to <dir>/<game id>/:
  * - the ZIPs named in the game's `downloads` (rdr2-fpv.zip),
  * - INSTALL.md, the player's install guide (Markdown, rendered at /games/<id>/install),
- * - release.json, written last: { build, date, mod, libfpv, files: [{ file, size, sha256 }] }.
+ * - release.json, written last: { build, date, mod, libfpv, libfpv_version?, files: [{ file, size, sha256 }] }.
  *
  * <dir> is LIBFPV_DOWNLOADS_DIR, default ./data/downloads (gitignored). In
  * production it is the VPS's /srv/www/libfpv-downloads, mounted read-only into
@@ -32,6 +32,8 @@ export type HostedRelease = {
   mod: string;
   /** libfpv's commit: the GPL parts' source is github.com/hammerill/libfpv at this commit. */
   libfpv: string;
+  /** libfpv's version ("1.2.1"): a split build needs the libfpv runtime of this version or newer. */
+  libfpvVersion?: string;
   files: HostedFile[];
 };
 
@@ -62,6 +64,7 @@ function parseRelease(game: Game, raw: unknown): HostedRelease | null {
   if (typeof r.date !== "string" || Number.isNaN(Date.parse(r.date))) return null;
   if (typeof r.mod !== "string" || !hex(40).test(r.mod)) return null;
   if (typeof r.libfpv !== "string" || !hex(40).test(r.libfpv)) return null;
+  if (r.libfpv_version !== undefined && (typeof r.libfpv_version !== "string" || !/^\d+\.\d+\.\d+$/.test(r.libfpv_version))) return null;
   if (!Array.isArray(r.files)) return null;
   const files: HostedFile[] = [];
   for (const f of r.files as unknown[]) {
@@ -77,6 +80,7 @@ function parseRelease(game: Game, raw: unknown): HostedRelease | null {
     date: new Date(r.date).toISOString(),
     mod: r.mod,
     libfpv: r.libfpv,
+    libfpvVersion: r.libfpv_version as string | undefined,
     files,
   };
 }

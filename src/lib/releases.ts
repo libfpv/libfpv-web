@@ -1,7 +1,8 @@
 import { unstable_noStore as noStore } from "next/cache";
 
-import type { Game } from "@/data/games";
+import type { Download, Game } from "@/data/games";
 import { downloadUrl, getHostedRelease } from "@/lib/downloads";
+import { getRuntime, type Runtime } from "@/lib/runtime";
 
 export type ReleaseFile = {
   file: string;
@@ -25,6 +26,10 @@ export type Release = {
   /** Where to see every build; none for hosted games (only the latest is kept). */
   all?: string;
   files: ReleaseFile[];
+  /** The libfpv version the build was made with ("1.2.1"), when known (hosted builds). */
+  libfpvVersion?: string;
+  /** The libfpv runtime players install first (a `runtime` game). */
+  runtime?: Runtime;
 };
 
 type GithubRelease = {
@@ -44,20 +49,27 @@ type GithubRelease = {
  * links to /downloads/<id>/<file>, which counts the download and, for a GitHub
  * game, redirects to releases/latest/download/<file>. If GitHub can't be
  * reached, the files are still listed, just without a build number, date or size.
+ *
+ * A `runtime` game's release also carries the libfpv runtime's installer
+ * (lib/runtime.ts), shown above the mod's files.
  */
 export async function getRelease(game: Game): Promise<Release | null> {
   if (!game.downloads?.length) return null;
-  if (game.hosted) return getHosted(game);
-  if (!game.repo) return null;
+  const release = game.hosted ? await getHosted(game) : game.repo ? await getGithub(game, game.repo, game.downloads) : null;
+  if (!release || !game.runtime) return release;
+  return { ...release, runtime: await getRuntime(release.libfpvVersion) };
+}
 
-  const latest = `${game.repo}/releases/latest`;
+/** A GitHub game's latest release. */
+async function getGithub(game: Game, gameRepo: string, downloads: Download[]): Promise<Release> {
+  const latest = `${gameRepo}/releases/latest`;
   const fallback: Release = {
     page: latest,
-    all: `${game.repo}/releases`,
-    files: game.downloads.map((d) => ({ ...d, url: downloadUrl(game, d.file) })),
+    all: `${gameRepo}/releases`,
+    files: downloads.map((d) => ({ ...d, url: downloadUrl(game, d.file) })),
   };
 
-  const repo = game.repo.replace("https://github.com/", "");
+  const repo = gameRepo.replace("https://github.com/", "");
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
@@ -69,8 +81,8 @@ export async function getRelease(game: Game): Promise<Release | null> {
       tag: data.tag_name,
       date: data.published_at,
       page: data.html_url,
-      all: `${game.repo}/releases`,
-      files: game.downloads.map((d) => {
+      all: `${gameRepo}/releases`,
+      files: downloads.map((d) => {
         const asset = data.assets.find((a) => a.name === d.file);
         // Through our own /downloads route, which counts it (app/downloads).
         return { ...d, url: downloadUrl(game, d.file), size: asset?.size };
@@ -92,6 +104,7 @@ async function getHosted(game: Game): Promise<Release | null> {
     date: r.date,
     page: `/games/${game.id}/install`,
     hosted: true,
+    libfpvVersion: r.libfpvVersion,
     files: game.downloads!.flatMap((d) => {
       const f = r.files.find((x) => x.file === d.file);
       return f ? [{ ...d, url: downloadUrl(game, d.file), size: f.size, sha256: f.sha256 }] : [];

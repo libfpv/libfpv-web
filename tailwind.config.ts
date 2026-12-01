@@ -47,6 +47,11 @@ const config = {
           DEFAULT: "hsl(var(--bf))",
           foreground: "hsl(var(--bf-foreground))",
         },
+        // Cyan for the libfpv runtime, the dependency a split-build mod's players install first.
+        rt: {
+          DEFAULT: "hsl(var(--rt))",
+          foreground: "hsl(var(--rt-foreground))",
+        },
         patreon: "#FF424D",
         // Ko-fi blue; -ink is a darker shade readable on light backgrounds.
         kofi: { DEFAULT: "#29ABE0", foreground: "#FFFFFF", ink: "#1C86B3" },

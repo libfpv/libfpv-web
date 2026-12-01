@@ -12,6 +12,7 @@ import { Link } from "@/navigation";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Markdown from "@/components/markdown";
+import RuntimeDownload from "@/components/runtime-download";
 import { FeedBackdrop } from "@/components/game-bits";
 import { Button } from "@/components/ui/button";
 
@@ -92,8 +93,9 @@ export default async function InstallPage({ params }: Props) {
             </nav>
             <h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">{t("title", { game: game.title })}</h1>
 
+            {release?.runtime && <RuntimeDownload runtime={release.runtime} variant="hero" className="mt-8" />}
             {release ? (
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className={release.runtime ? "mt-4 flex flex-wrap items-center gap-4" : "mt-8 flex flex-wrap items-center gap-4"}>
                 {release.files.map((f) => (
                   <Button key={f.file} asChild size="lg" className="bg-white text-black hover:bg-white/90">
                     <a href={f.url}>

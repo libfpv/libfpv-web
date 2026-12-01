@@ -88,7 +88,9 @@
       "titleSource": "Fly {game}.",
       "description": "Free and open source, like libfpv itself. Once in the game, F7 launches the drone.",
       "descriptionHosted": "Free, with libfpv included. Once in the game, F7 launches the drone.",
+      "descriptionRuntime": "Free. Install the libfpv runtime once, then the mod. In the game, F7 launches the drone.",
       "noteHosted": "Builds are published here on libfpv.com, with the install guide. Every file is the full mod, libfpv included.",
+      "noteRuntime": "Builds are published here, with the install guide. The mod ships without libfpv’s simulation: install the libfpv runtime first, from libfpv’s GitHub releases. Its newest version works with every libfpv game.",
       "pendingTitle": "The first build is on its way",
       "pendingBody": "This mod's downloads are published here, on libfpv.com. Check back soon.",
       "latest": "Latest build",
@@ -104,7 +106,13 @@
       "sourceTitle": "No installer: this mod ships as source",
       "sourceBody": "No game files can be distributed, so on PC you build it yourself from your own copy of the game. Or skip all that and fly the web build, right on this page.",
       "playBrowser": "Play in the browser",
-      "buildSource": "How to build it"
+      "buildSource": "How to build it",
+      "runtime": {
+        "name": "libfpv runtime",
+        "badge": "Install first",
+        "once": "Once for every libfpv game",
+        "needs": "This build needs {version} or newer"
+      }
     },
     "playBrowser": "Play in the browser",
     "source": "Source",
