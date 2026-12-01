@@ -88,7 +88,9 @@
       "titleSource": "Faites voler {game}.",
       "description": "Libre et gratuit, comme libfpv. Une fois dans le jeu, F7 lance le drone.",
       "descriptionHosted": "Gratuit, libfpv inclus. Une fois en jeu, F7 lance le drone.",
+      "descriptionRuntime": "Gratuit. Installez une fois le runtime libfpv, puis le mod. En jeu, F7 lance le drone.",
       "noteHosted": "Les builds sont publiés ici, sur libfpv.com, avec le guide d’installation. Chaque fichier contient le mod complet, libfpv inclus.",
+      "noteRuntime": "Les builds sont publiés ici, avec le guide d’installation. Le mod est livré sans la simulation de libfpv : installez d’abord le runtime libfpv, depuis les releases GitHub de libfpv. Sa dernière version fonctionne avec tous les jeux libfpv.",
       "pendingTitle": "Le premier build arrive",
       "pendingBody": "Les téléchargements de ce mod sont publiés ici, sur libfpv.com. Revenez bientôt.",
       "latest": "Dernière version",
@@ -104,7 +106,13 @@
       "sourceTitle": "Pas d’installeur<nbsp></nbsp>: ce mod est distribué en code source",
       "sourceBody": "Aucun fichier du jeu ne peut être distribué, donc sur PC vous le compilez vous-même à partir de votre propre copie du jeu. Ou oubliez tout ça et volez dans la version web, ici même.",
       "playBrowser": "Jouer dans le navigateur",
-      "buildSource": "Comment le compiler"
+      "buildSource": "Comment le compiler",
+      "runtime": {
+        "name": "Runtime libfpv",
+        "badge": "À installer d’abord",
+        "once": "Une seule fois pour tous les jeux libfpv",
+        "needs": "Ce build demande la version {version} ou plus récente"
+      }
     },
     "playBrowser": "Jouer dans le navigateur",
     "source": "Code source",

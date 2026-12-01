@@ -25,7 +25,9 @@ ffmpeg -ss 1.5 -i in.gif -frames:v 1 -q:v 3 public/games/NAME.jpg
 
 ## Hosted downloads
 
-A game with `hosted: true` in `src/data/games.ts` (RDR2) is distributed only here, not on GitHub. Its release pipeline uploads three files to `<LIBFPV_DOWNLOADS_DIR>/<id>/` (`src/lib/downloads.ts`): the ZIP, `INSTALL.md` and `release.json` (build number, date, mod and libfpv commits, size and SHA-256 of each file). The game's page shows that build, `/games/<id>/install` renders the guide (Markdown, English only, no raw HTML), and the ZIP is at `/downloads/<id>/<file>`. Both pages read the files on every request, so a new build shows without redeploying the site.
+A game with `hosted: true` in `src/data/games.ts` (RDR2) is distributed only here, not on GitHub. Its release pipeline uploads three files to `<LIBFPV_DOWNLOADS_DIR>/<id>/` (`src/lib/downloads.ts`): the ZIP, `INSTALL.md` and `release.json` (build number, date, mod and libfpv commits, libfpv version, size and SHA-256 of each file). The game's page shows that build, `/games/<id>/install` renders the guide (Markdown, English only, no raw HTML), and the ZIP is at `/downloads/<id>/<file>`. Both pages read the files on every request, so a new build shows without redeploying the site.
+
+A game with `runtime: true` is a Windows split build that ships only `libfpv.dll`: its players install the **libfpv runtime** first. Both pages show the runtime's installer (cyan, the `rt` color) just above the mod's files, from the newest libfpv GitHub release that has one (`src/lib/runtime.ts`, `src/components/runtime-download.tsx`), with "needs X.Y.Z or newer" from `release.json`'s `libfpv_version`. That link goes straight to GitHub and isn't counted.
 
 - **Locally:** `LIBFPV_DOWNLOADS_DIR` defaults to `data/downloads` (gitignored). Put a build there, for example with rdr2-fpv's `tools/package.sh data/downloads/rdr2`; `npm run dev` then serves the ZIP through `src/app/downloads`.
 - **In production:** `LIBFPV_DOWNLOADS` in `.env` is the folder with the builds, mounted read-only into the container.

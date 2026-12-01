@@ -13,6 +13,7 @@ import { featuresFor } from "@/components/features";
 import { FeedBackdrop, GameCard, GameTags, Screen, usePlatformName } from "@/components/game-bits";
 import Gallery, { type GalleryItem } from "@/components/gallery";
 import GameCounters, { DownloadLink, FileDownloads } from "@/components/game-counters";
+import RuntimeDownload from "@/components/runtime-download";
 import WebBuild from "@/components/web-build";
 import { Button } from "@/components/ui/button";
 import { GithubIcon, PatreonIcon } from "@/components/icons";
@@ -355,6 +356,7 @@ function DownloadCard({ game, release }: { game: Game; release: Release | null }
       </div>
 
       <div className="mt-8 grid gap-3">
+        {release.runtime && <RuntimeDownload runtime={release.runtime} />}
         {release.files.map((f) => (
           <DownloadLink
             key={f.file}
@@ -409,7 +411,7 @@ function DownloadCard({ game, release }: { game: Game; release: Release | null }
         )}
       </div>
 
-      <p className="mt-6 text-sm leading-6 text-muted-foreground">{t.rich(release.hosted ? "noteHosted" : "note", tags)}</p>
+      <p className="mt-6 text-sm leading-6 text-muted-foreground">{t.rich(release.runtime ? "noteRuntime" : release.hosted ? "noteHosted" : "note", tags)}</p>
     </div>
   );
 }
@@ -500,7 +502,7 @@ function DownloadSection({ game, release }: { game: Game; release: Release | nul
         <SectionHeading
           eyebrow={t("eyebrow")}
           title={t.rich(release || game.hosted ? "title" : "titleSource", { ...tags, game: game.short })}
-          description={t.rich(game.hosted ? "descriptionHosted" : "description", tags)}
+          description={t.rich(game.runtime ? "descriptionRuntime" : game.hosted ? "descriptionHosted" : "description", tags)}
         />
         <div className="mx-auto mt-12 grid max-w-6xl gap-6 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>

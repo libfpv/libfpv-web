@@ -42,6 +42,13 @@ export type Game = {
    * guide at /games/<id>/install.
    */
   hosted?: boolean;
+  /**
+   * The mod is a Windows split build that ships only libfpv.dll: players
+   * install the libfpv runtime (libfpv-server, the fonts and the presets)
+   * first, from libfpv's GitHub releases. Its download is shown above the
+   * mod's (lib/runtime.ts, components/runtime-download.tsx).
+   */
+  runtime?: boolean;
   /** Media in /public/games: <media>.mp4, .webm and .jpg (poster). */
   media: string;
   /**
@@ -206,6 +213,7 @@ export const games: Game[] = [
     short: "RDR2",
     repoName: "rdr2-fpv",
     hosted: true,
+    runtime: true,
     media: "rdr2",
     aspect: 4 / 3,
     platforms: ["Windows"],
