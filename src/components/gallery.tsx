@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- small stills and YouTube thumbnails, shown as is */
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -50,13 +50,10 @@ function Full({ item, label }: { item: GalleryItem; label: string }) {
 
 /**
  * The game's clip, video and stills in a grid; any of them opens full size,
- * with arrow keys and Escape. The clip leads, larger than the rest.
+ * with arrow keys and Escape. The clip leads, larger than the rest. The clip
+ * and stills are 4:3 (MEDIA_ASPECT in data/games.ts); YouTube stays 16:9.
  */
-/**
- * `aspect` is the shape of the game's clip and stills (Game.aspect): the tiles
- * and the full-size view take it, so nothing is cropped. YouTube stays 16:9.
- */
-export default function Gallery({ items, game, aspect = 16 / 9 }: { items: GalleryItem[]; game: string; aspect?: number }) {
+export default function Gallery({ items, game }: { items: GalleryItem[]; game: string }) {
   const t = useTranslations("gallery");
   const [open, setOpen] = useState<number | null>(null);
   const hasVideo = items.some((x) => x.kind === "youtube");
@@ -90,7 +87,7 @@ export default function Gallery({ items, game, aspect = 16 / 9 }: { items: Galle
   }, [open, step]);
 
   return (
-    <div style={{ "--media-aspect": aspect } as CSSProperties}>
+    <div>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {items.map((item, i) => (
           <button
@@ -103,7 +100,7 @@ export default function Gallery({ items, game, aspect = 16 / 9 }: { items: Galle
               // The clip leads at double size. With a video next to it, both
               // take a half row each, and the stills line up below.
               i === 0 && (hasVideo ? "col-span-2" : "col-span-2 lg:row-span-2 lg:aspect-auto lg:h-full"),
-              item.kind === "youtube" ? "col-span-2 aspect-video" : "aspect-[var(--media-aspect)]",
+              item.kind === "youtube" ? "col-span-2 aspect-video" : "aspect-[4/3]",
             )}
           >
             <Thumb item={item} title={game} />
@@ -146,7 +143,7 @@ export default function Gallery({ items, game, aspect = 16 / 9 }: { items: Galle
             <div
               className={cn(
                 "max-h-full w-full max-w-5xl overflow-hidden rounded-xl bg-black",
-                items[open].kind === "youtube" ? "aspect-video" : "aspect-[var(--media-aspect)]",
+                items[open].kind === "youtube" ? "aspect-video" : "aspect-[4/3]",
               )}
               onClick={(e) => e.stopPropagation()}
             >

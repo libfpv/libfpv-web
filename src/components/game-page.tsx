@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Download, Game
 import { useLocale, useTranslations } from "next-intl";
 
 import { links } from "@/config";
-import { games, mediaAspect, type Game } from "@/data/games";
+import { games, type Game } from "@/data/games";
 import { Link } from "@/navigation";
 import { cn, youtubeId } from "@/lib/utils";
 import { tags } from "@/lib/rich";
@@ -130,7 +130,11 @@ function Stats({ game, release }: { game: Game; release: Release | null }) {
       : game.webBuild
         ? { value: "WASM", label: t("web") }
         : { value: "SRC", label: t("source") },
-    date ? { value: date, label: t("updated") } : { value: `#${games.indexOf(game) + 1}`, label: t("number", { count: games.length }) },
+    date
+      ? { value: date, label: t("updated") }
+      : game.first
+        ? { value: "#1", label: t("number", { count: games.length }) }
+        : { value: game.channel, label: t("channel") },
     { value: `${have}/${total}`, label: t("features") },
     { value: "BF 2025.12", label: t("betaflight") },
   ];
@@ -276,7 +280,7 @@ function GallerySection({ game }: { game: Game }) {
       <div className="container">
         <SectionHeading eyebrow={t("eyebrow")} title={t.rich("title", tags)} />
         <Reveal className="mx-auto mt-12 max-w-6xl">
-          <Gallery items={items} game={game.title} aspect={mediaAspect(game)} />
+          <Gallery items={items} game={game.title} />
         </Reveal>
       </div>
     </section>

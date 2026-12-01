@@ -123,7 +123,8 @@
       "betaflight": "real Betaflight firmware",
       "web": "runs in your browser",
       "source": "built from source",
-      "number": "of {count} libfpv games"
+      "number": "of {count} libfpv games",
+      "channel": "VTX channel"
     },
     "play": {
       "eyebrow": "Fly it now",

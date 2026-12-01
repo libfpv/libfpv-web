@@ -49,16 +49,17 @@ export type Game = {
    * mod's (lib/runtime.ts, components/runtime-download.tsx).
    */
   runtime?: boolean;
-  /** Media in /public/games: <media>.mp4, .webm and .jpg (poster). */
+  /**
+   * Media in /public/games: <media>.mp4, .webm and .jpg (poster). Every clip
+   * and gallery still is 4:3 (MEDIA_ASPECT): clips 640x480, stills 800x600.
+   * A 16:9 recording is cropped to its centre, where libfpv's OSD lives.
+   */
   media: string;
   /**
-   * The shape of the clip and the gallery stills, width / height: 16 / 9 when
-   * left out. Where the clip is the subject (the game's own page, the games
-   * list, the gallery) it is framed at this shape; in a game card, whose shape
-   * is fixed so the cards line up, a narrower clip is shown whole over a
-   * blurred fill (mediaAspect, game-bits.tsx). Full-bleed backdrops crop any clip.
+   * The first libfpv game: its page says "#1 of N libfpv games". Only one
+   * game has it; the others' order on the site changes, so they get no number.
    */
-  aspect?: number;
+  first?: true;
   /**
    * Only the systems the mod is playable on ("Windows", "macOS", "Web"...).
    * Don't add tags for the port, loader or tooling it is built on (no
@@ -124,6 +125,7 @@ export const games: Game[] = [
     status: "playable",
     channel: "R1",
     pilot: "Mario",
+    first: true,
     kamikaze: false,
     controls: [launch, back, respawn, cameras("V"), overlay],
     gallery: stills,
@@ -169,7 +171,6 @@ export const games: Game[] = [
     hosted: true,
     runtime: true,
     media: "rdr2",
-    aspect: 4 / 3,
     platforms: ["Windows"],
     status: "playable",
     channel: "R3",
@@ -186,7 +187,6 @@ export const games: Game[] = [
     repoName: "beamng-fpv",
     hosted: true,
     media: "beamng",
-    aspect: 4 / 3,
     platforms: ["Windows"],
     status: "playable",
     channel: "R4",
@@ -253,10 +253,8 @@ export const games: Game[] = [
   },
 ];
 
-/** The game's clip shape (width / height). */
-export function mediaAspect(game: Game) {
-  return game.aspect ?? 16 / 9;
-}
+/** The shape (width / height) of every game clip and gallery still: see Game.media. */
+export const MEDIA_ASPECT = 4 / 3;
 
 export function getGame(id: string) {
   return games.find((g) => g.id === id);
