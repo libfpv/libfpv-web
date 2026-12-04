@@ -18,19 +18,22 @@ import { tags } from "@/lib/rich";
 
 /**
  * Says outright that libfpv's features aren't this game's alone, and names the
- * ones this mod doesn't have yet, so the list above never reads as the whole story.
+ * ones this mod doesn't have (yet, or at all), so the list above never reads as the whole story.
  */
 function SharedFeatures({ game }: { game: Game }) {
   const t = useTranslations("games");
   const tf = useTranslations("features.items");
-  const missing = features.filter((f) => f.pending?.includes(game.id));
-  const names = missing.map((f) => tf(`${f.id}.pending`));
+  const names = (key: "pending" | "absent") =>
+    features.filter((f) => f[key]?.includes(game.id)).map((f) => tf(`${f.id}.pending`));
+  const pending = names("pending");
+  const absent = names("absent");
   return (
     <div className="mt-5 flex gap-3 rounded-xl border bg-card/50 p-4 text-sm leading-6">
       <Layers className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
       <p className="text-muted-foreground">
         {t.rich("shared", { ...tags, strong: (chunks) => <span className="font-medium text-foreground">{chunks}</span> })}{" "}
-        {missing.length > 0 && <>{t.rich("missing", { ...tags, list: names.join(", ") })} </>}
+        {pending.length > 0 && <>{t.rich("missing", { ...tags, list: pending.join(", ") })} </>}
+        {absent.length > 0 && <>{t.rich("absent", { ...tags, list: absent.join(", ") })} </>}
         <Link href="/#features" className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
           {t("everyFeature")}
           <ArrowRight className="size-3.5" />

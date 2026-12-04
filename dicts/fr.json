@@ -40,6 +40,7 @@
     "brings": "Ce qu’apporte {game}",
     "shared": "<strong>Et tout le drone libfpv en plus</strong>, le même que dans tous les autres jeux ici<nbsp></nbsp>: Betaflight, l’OSD, la configuration de la radio, les presets et le reste.",
     "missing": "Pas encore dans ce mod<nbsp></nbsp>: {list}.",
+    "absent": "Absent de ce mod<nbsp></nbsp>: {list}.",
     "everyFeature": "Toutes les fonctionnalités",
     "get": "Télécharger {repo}",
     "watchVideo": "Voir la vidéo",
@@ -140,8 +141,10 @@
       "eyebrow": "Dans ce mod",
       "title": "Et tout le drone libfpv.",
       "description": "{have} des {total} fonctionnalités de libfpv adaptées à {game} y volent déjà. Les autres arrivent<nbsp></nbsp>: il faut que le mod les branche.",
+      "descriptionSome": "{have} des {total} fonctionnalités de libfpv adaptées à {game} y volent.",
       "descriptionAll": "Les {total} fonctionnalités de libfpv adaptées à {game} y volent déjà toutes.",
       "notYet": "Pas encore",
+      "notIncluded": "Non inclus",
       "included": "Inclus",
       "every": "Ce que fait chaque fonctionnalité"
     },
@@ -319,6 +322,7 @@
     "title": "Il vole comme un vrai. Parce que c’en est un.",
     "description": "Ce sont les fonctionnalités de libfpv, pas celles d’un seul jeu. Chaque mod libfpv embarque le même simulateur FPV, donc ce que vous voyez dans l’extrait d’un jeu marche aussi dans les autres. Appuyez sur F8 dans n’importe lequel pour ouvrir l’overlay<nbsp></nbsp>: configuration de la radio, rates, réglages, OSD, caméra, la CLI de Betaflight.",
     "pending": "{what} : pas encore dans {games}",
+    "absent": "{what} : absent de {games}",
     "items": {
       "betaflight": {
         "title": "Betaflight dans la boucle",

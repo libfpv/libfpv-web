@@ -40,6 +40,7 @@
     "brings": "What {game} brings to it",
     "shared": "<strong>Plus the whole libfpv drone</strong>, the same as in every other game here: Betaflight, the OSD, the radio setup, presets and more.",
     "missing": "Not in this mod yet: {list}.",
+    "absent": "Not in this mod: {list}.",
     "everyFeature": "Every feature",
     "get": "Get {repo}",
     "watchVideo": "Watch the video",
@@ -140,8 +141,10 @@
       "eyebrow": "In this mod",
       "title": "And the whole libfpv drone.",
       "description": "{have} of the {total} libfpv features that fit {game} already fly in it. The rest are on their way: they need the mod to wire them up.",
+      "descriptionSome": "{have} of the {total} libfpv features that fit {game} fly in it.",
       "descriptionAll": "All {total} libfpv features that fit {game} already fly in it.",
       "notYet": "Not yet",
+      "notIncluded": "Not included",
       "included": "Included",
       "every": "What each feature does"
     },
@@ -319,6 +322,7 @@
     "title": "It flies like the real thing. Because it is.",
     "description": "These are libfpv's features, not one game's. Every libfpv mod ships the same FPV simulator inside, so what you see in one game's clip works in the others too. Press F8 in any of them to open the overlay: radio setup, rates, tuning, OSD, camera, the Betaflight CLI.",
     "pending": "{what}: not in {games} yet",
+    "absent": "{what}: not in {games}",
     "items": {
       "betaflight": {
         "title": "Betaflight in the loop",
