@@ -27,10 +27,12 @@ import { joinList, tags } from "@/lib/rich";
  * libfpv's features. They belong to libfpv, not to one game: every mod gets
  * them. A few need the mod to wire them up, and some older mods haven't yet:
  * `pending` names those games, so the page never claims more than they do.
- * Drop a game's id from `pending` once its mod catches up.
+ * Drop a game's id from `pending` once its mod catches up. `absent` names
+ * games whose mod leaves the feature out with no plan to add it: the page says
+ * it isn't there, without promising it.
  *
  * Each feature's title and body are features.items.<id> in dicts/<locale>.json,
- * and when it has `pending`, so is what's missing, lowercase ("the video feed").
+ * and when it has `pending` or `absent`, so is what's missing, lowercase ("the video feed").
  * A game in `notes` has features.items.<id>.notes.<game id>: where that game's
  * mod does it differently, shown under the feature.
  */
@@ -40,6 +42,8 @@ export type Feature = {
   wide?: boolean;
   /** Mods that don't have this yet (game ids). */
   pending?: string[];
+  /** Mods that leave this out, with no plan to add it (game ids). */
+  absent?: string[];
   /**
    * Games whose mod has this but works differently from the body's text
    * (game ids; the text is features.items.<id>.notes.<game id>).
@@ -61,7 +65,7 @@ export function featuresFor(game: Game) {
 export const features: Feature[] = [
   { id: "betaflight", icon: Cpu, wide: true },
   { id: "radio", icon: Gamepad2 },
-  { id: "stand-in", icon: UserRound, wide: true, pending: ["beamng"], notes: ["gtaiv"] },
+  { id: "stand-in", icon: UserRound, wide: true, absent: ["beamng"], notes: ["gtaiv"] },
   { id: "pilot-view", icon: Footprints },
   { id: "video", icon: Tv, wide: true, pending: ["portal2"] },
   { id: "wind", icon: Wind },
@@ -77,11 +81,15 @@ export const features: Feature[] = [
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
 
-/** "The video feed: not in GTA IV, Vice City and Portal 2 yet". */
-function pendingText(t: T, locale: string, f: Feature) {
-  if (!f.pending) return null;
-  const names = f.pending.map((id) => games.find((g) => g.id === id)?.short ?? id);
-  const text = t("pending", { what: t(`items.${f.id}.pending`), games: joinList(locale, names) });
+/**
+ * "The video feed: not in GTA IV, Vice City and Portal 2 yet" for `pending`,
+ * "The stand-in: not in BeamNG" for `absent`.
+ */
+function missingText(t: T, locale: string, f: Feature, key: "pending" | "absent") {
+  const ids = f[key];
+  if (!ids) return null;
+  const names = ids.map((id) => games.find((g) => g.id === id)?.short ?? id);
+  const text = t(key, { what: t(`items.${f.id}.pending`), games: joinList(locale, names) });
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -113,8 +121,13 @@ export default async function Features() {
                 </div>
                 <h3 className="mt-5 text-lg font-bold tracking-tight">{t.rich(`items.${f.id}.title`, tags)}</h3>
                 <p className="mt-2 leading-7 text-muted-foreground">{t.rich(`items.${f.id}.body`, tags)}</p>
-                {f.pending && (
-                  <p className="mt-3 text-xs font-medium text-muted-foreground/80">{pendingText(t, locale, f)}</p>
+                {(["pending", "absent"] as const).map(
+                  (key) =>
+                    f[key] && (
+                      <p key={key} className="mt-3 text-xs font-medium text-muted-foreground/80">
+                        {missingText(t, locale, f, key)}
+                      </p>
+                    ),
                 )}
                 {f.notes?.map((id) => (
                   <p key={id} className="mt-3 text-xs font-medium text-muted-foreground/80">

@@ -21,8 +21,10 @@ import { GithubIcon, PatreonIcon } from "@/components/icons";
 /** The libfpv features that apply to this game, and how many its mod has already. */
 function featureSplit(game: Game) {
   const list = featuresFor(game);
-  const missing = list.filter((f) => f.pending?.includes(game.id));
-  return { list, missing, have: list.length - missing.length, total: list.length };
+  const pending = list.filter((f) => f.pending?.includes(game.id));
+  const absent = list.filter((f) => f.absent?.includes(game.id));
+  const missing = [...pending, ...absent];
+  return { list, missing, pending, have: list.length - missing.length, total: list.length };
 }
 
 function Hero({ game, release }: { game: Game; release: Release | null }) {
@@ -204,7 +206,7 @@ function World({ game }: { game: Game }) {
 function Features({ game }: { game: Game }) {
   const t = useTranslations("gamePage.features");
   const tf = useTranslations("features.items");
-  const { list, have, total } = featureSplit(game);
+  const { list, pending: coming, have, total } = featureSplit(game);
   return (
     <section className="relative overflow-hidden border-y bg-card/40 py-20 lg:py-28">
       <div className="glow-blob left-[-10%] top-10 h-[26rem] w-[26rem] opacity-50" />
@@ -212,7 +214,7 @@ function Features({ game }: { game: Game }) {
         <SectionHeading
           eyebrow={t("eyebrow")}
           title={t.rich("title", tags)}
-          description={t.rich(have === total ? "descriptionAll" : "description", {
+          description={t.rich(have === total ? "descriptionAll" : coming.length > 0 ? "description" : "descriptionSome", {
             ...tags,
             have,
             total,
@@ -222,18 +224,20 @@ function Features({ game }: { game: Game }) {
         <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((f, i) => {
             const pending = f.pending?.includes(game.id);
+            const absent = f.absent?.includes(game.id);
+            const off = pending || absent;
             return (
               <Reveal key={f.id} delay={(i % 3) * 60}>
                 <div
                   className={cn(
                     "flex h-full items-center gap-3 rounded-xl border bg-background/70 p-3.5",
-                    pending && "border-dashed bg-transparent",
+                    off && "border-dashed bg-transparent",
                   )}
                 >
                   <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-card">
-                    <f.icon className={cn("size-4", pending ? "text-muted-foreground" : "text-bf")} />
+                    <f.icon className={cn("size-4", off ? "text-muted-foreground" : "text-bf")} />
                   </div>
-                  <span className={cn("min-w-0 flex-1 text-sm font-semibold leading-5", pending && "text-muted-foreground")}>
+                  <span className={cn("min-w-0 flex-1 text-sm font-semibold leading-5", off && "text-muted-foreground")}>
                     {tf.rich(`${f.id}.title`, tags)}
                     {f.notes?.includes(game.id) && (
                       <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
@@ -241,9 +245,9 @@ function Features({ game }: { game: Game }) {
                       </span>
                     )}
                   </span>
-                  {pending ? (
+                  {off ? (
                     <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-                      {t("notYet")}
+                      {t(pending ? "notYet" : "notIncluded")}
                     </span>
                   ) : (
                     <Check className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label={t("included")} />
