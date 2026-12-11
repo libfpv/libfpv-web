@@ -236,19 +236,20 @@
       ]
     },
     "revc": {
-      "subtitle": "Native on Apple Silicon Macs",
-      "pitch": "A plugin for the macOS recompilation of Vice City. Tommy launches a quad from the ground and the neon city opens up below it. Self-contained: nothing else to install.",
+      "subtitle": "Retro Vice City, on Mac and PC",
+      "pitch": "Tommy launches a quad from the ground and the neon city opens up below it. On a Mac it plugs into the native reVC build, with nothing else to install; on PC it's a Modloader mod for version 1.0.",
       "highlights": [
         "The drone picks up Vice City's pickups and flies through doors into its interiors",
         "Peds and the police shoot at the drone itself; bullets, fires, water and helicopter rotors break its props",
         "A fast hit hurts a ped as if Tommy rammed them, or dents a car",
         "Storms blow hard, helicopters push you down, explosions shove you",
-        "Runs next to Hammerill Trainer: both load from the same launcher"
+        "On the Mac, runs next to Hammerill Trainer: both load from the same launcher"
       ],
       "requirements": [
-        "A Mac with Apple Silicon (M1 or later)",
-        "GTA Vice City for macOS (reVC), in Applications",
-        "Nothing else: the installer puts libfpv into the app"
+        "Mac with Apple Silicon (M1 or later): GTA Vice City for macOS (reVC), in Applications. Nothing else: the installer puts libfpv into the app",
+        "PC: GTA Vice City <b>1.0</b> (gta-vc.exe), with an ASI loader and Modloader",
+        "PC: SkyGFX, for the goggles picture, the OSD and the F8 settings; without it the drone flies, but none of that shows",
+        "Windows 10 or 11"
       ]
     },
     "portal2": {
@@ -492,6 +493,11 @@
       "queue": {
         "title": "The priority queue",
         "body": "Your say comes first when the next game to mod is picked."
+      },
+      "supporters": {
+        "title": "Your name in every mod",
+        "body": "Recognized Supporters are listed in libfpv’s README and in the About tab of every libfpv mod.",
+        "note": "From the 5<nbsp></nbsp>€/month tier, under your Patreon username."
       },
       "more": {
         "title": "More games, better drone",
