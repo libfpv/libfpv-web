@@ -1,4 +1,4 @@
-import { Bomb, Check, Clock, ListOrdered, Sparkles, Coffee } from "lucide-react";
+import { BadgeCheck, Bomb, Check, Clock, ListOrdered, Sparkles, Coffee } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useTranslations } from "next-intl";
 
@@ -11,12 +11,15 @@ import { tags } from "@/lib/rich";
 
 // The perks, as listed in libfpv's overlay Kamikaze tab (LIBFPV_KAMIKAZE_PROMOTE).
 // The Kamikaze perk is a prebuilt LIBFPV_KAMIKAZE=ON build, not locked code: anyone can compile it.
+// The supporters perk: libfpv's tools/patreon-supporters.py lists the patrons on the 5 EUR tier and up
+// in its README and the overlay's About tab. An odd count, so the last perk spans both columns.
 // Text: support.perks.<id> in dicts/<locale>.json.
 const perks = [
   { id: "kamikaze", icon: Bomb, note: true },
   { id: "early", icon: Clock },
   { id: "queue", icon: ListOrdered },
-  { id: "more", icon: Sparkles },
+  { id: "supporters", icon: BadgeCheck, note: true },
+  { id: "more", icon: Sparkles, wide: true },
 ];
 
 export default function Support() {
@@ -53,7 +56,7 @@ export default function Support() {
 
               <ul className="mt-8 grid gap-5 sm:grid-cols-2">
                 {perks.map((p) => (
-                  <li key={p.id} className="flex gap-4">
+                  <li key={p.id} className={`flex gap-4 ${p.wide ? "sm:col-span-2" : ""}`}>
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-background">
                       <p.icon className="size-5 text-patreon" />
                     </div>

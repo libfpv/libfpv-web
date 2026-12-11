@@ -244,14 +244,16 @@ export const games: Game[] = [
     repo: "https://github.com/hammerill/reVC-mac-fpv",
     repoName: "reVC-mac-fpv",
     media: "revc",
-    platforms: ["macOS", "Apple Silicon"],
+    platforms: ["Windows", "macOS", "Apple Silicon"],
     status: "playable",
     channel: "R7",
     pilot: "Tommy",
-    downloads: [{ file: "libfpv-reVC.zip", platform: "macOS" }],
+    downloads: [
+      { file: "libfpv-VC.zip", platform: "Windows" },
+      { file: "libfpv-reVC.zip", platform: "macOS" },
+    ],
     controls: [launch, back, overlay, cameras("C"), respawn, moveHere],
     gallery: stills,
-    heroStart: 6,
   },
 ];
 

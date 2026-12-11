@@ -236,19 +236,20 @@
       ]
     },
     "revc": {
-      "subtitle": "En natif sur les Mac Apple Silicon",
-      "pitch": "Un plugin pour la recompilation macOS de Vice City. Tommy lance un quad depuis le sol et la ville néon s’ouvre sous lui. Autonome<nbsp></nbsp>: rien d’autre à installer.",
+      "subtitle": "Vice City rétro, sur Mac et PC",
+      "pitch": "Tommy lance un quad depuis le sol et la ville néon s’ouvre sous lui. Sur Mac, il se greffe à la version native reVC, sans rien d’autre à installer<nbsp></nbsp>; sur PC, c’est un mod Modloader pour la version 1.0.",
       "highlights": [
         "Le drone ramasse les bonus de Vice City et passe les portes pour entrer dans ses intérieurs",
         "Les passants et la police tirent sur le drone lui-même<nbsp></nbsp>; les balles, le feu, l’eau et les rotors d’hélicoptère cassent ses hélices",
         "Un choc rapide blesse un passant comme si Tommy l’avait percuté, ou cabosse une voiture",
         "Les tempêtes soufflent fort, les hélicoptères vous plaquent vers le bas, les explosions vous projettent",
-        "Fonctionne avec Hammerill Trainer<nbsp></nbsp>: les deux se chargent depuis le même lanceur"
+        "Sur Mac, fonctionne avec Hammerill Trainer<nbsp></nbsp>: les deux se chargent depuis le même lanceur"
       ],
       "requirements": [
-        "Un Mac Apple Silicon (M1 ou plus récent)",
-        "GTA Vice City pour macOS (reVC), dans Applications",
-        "Rien d’autre<nbsp></nbsp>: l’installeur place libfpv dans l’app"
+        "Mac Apple Silicon (M1 ou plus récent)<nbsp></nbsp>: GTA Vice City pour macOS (reVC), dans Applications. Rien d’autre<nbsp></nbsp>: l’installeur place libfpv dans l’app",
+        "PC<nbsp></nbsp>: GTA Vice City <b>1.0</b> (gta-vc.exe), avec un chargeur ASI et Modloader",
+        "PC<nbsp></nbsp>: SkyGFX, pour l’image des lunettes, l’OSD et les réglages F8<nbsp></nbsp>; sans lui, le drone vole, mais rien de tout cela ne s’affiche",
+        "Windows 10 ou 11"
       ]
     },
     "portal2": {
@@ -492,6 +493,11 @@
       "queue": {
         "title": "La file prioritaire",
         "body": "Votre avis compte en premier quand on choisit le prochain jeu à modder."
+      },
+      "supporters": {
+        "title": "Votre nom dans chaque mod",
+        "body": "Les Recognized Supporters sont listés dans le README de libfpv et dans l’onglet À propos de chaque mod libfpv.",
+        "note": "À partir du palier à 5<nbsp></nbsp>€/mois, sous votre nom d’utilisateur Patreon."
       },
       "more": {
         "title": "Plus de jeux, un meilleur drone",
