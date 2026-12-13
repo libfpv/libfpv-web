@@ -48,8 +48,22 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           # The key's forced command ignores what we send and runs the deploy.
-          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes \
-            deploy@hammerill.com "$GITHUB_SHA"
+          # Runners have no IPv6, so force IPv4 (otherwise a failed IPv4
+          # connect is reported as the IPv6 "Network is unreachable").
+          # ssh exits 255 only for its own errors (the deploy script's exit
+          # status is passed through), so retry on 255 alone: the deploy
+          # just fetches, rebuilds and restarts, so rerunning it is safe.
+          for i in 1 2 3 4 5; do
+            rc=0
+            ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes \
+              -o AddressFamily=inet -o ConnectTimeout=20 \
+              -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+              deploy@hammerill.com "$GITHUB_SHA" || rc=$?
+            [ "$rc" -ne 255 ] && exit "$rc"
+            echo "ssh failed (attempt $i/5), retrying in $((i * 15))s" >&2
+            sleep $((i * 15))
+          done
+          exit 255
 
       - name: Check site
         run: |
