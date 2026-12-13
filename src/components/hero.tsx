@@ -36,6 +36,91 @@ function useWide() {
   );
 }
 
+/** Frames slower than this (median) turn the goggles calm: below ~45 fps. */
+const SLOW_FRAME_MS = 22;
+const CALM_KEY = "libfpv-calm-goggles";
+
+/**
+ * Whether this machine draws the hero too slowly for the moving noise and the
+ * rolling line. Each makes the whole full-screen stack redraw on every display
+ * frame; on a 4K screen run by an integrated GPU (Intel UHD), that halves the
+ * frame rate. After the hero has played for a moment, its frame times are
+ * measured once; a slow screen is remembered (by its resolution in device
+ * pixels), so the next visit starts calm.
+ */
+function screenId() {
+  return `${Math.round(screen.width * devicePixelRatio)}x${Math.round(screen.height * devicePixelRatio)}`;
+}
+
+function rememberedCalm() {
+  try {
+    return localStorage.getItem(CALM_KEY) === screenId();
+  } catch {
+    return false;
+  }
+}
+
+function useCalmGoggles() {
+  const remembered = useSyncExternalStore(
+    () => () => {},
+    rememberedCalm,
+    () => false,
+  );
+  const [measured, setMeasured] = useState(false);
+
+  useEffect(() => {
+    if (remembered) return;
+
+    let raf = 0;
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    let done = false;
+    // measured only while the hero is what is on screen
+    const watching = () => document.visibilityState === "visible" && window.scrollY < window.innerHeight / 2;
+
+    const measure = () => {
+      if (done || !watching()) return;
+      const frames: number[] = [];
+      let last = performance.now();
+      const end = last + 2000;
+      const step = (now: number) => {
+        if (!watching()) return; // a later visibility change starts over
+        frames.push(now - last);
+        last = now;
+        if (now < end) {
+          raf = requestAnimationFrame(step);
+          return;
+        }
+        done = true;
+        frames.sort((a, b) => a - b);
+        if (frames[frames.length >> 1] > SLOW_FRAME_MS) {
+          setMeasured(true);
+          try {
+            localStorage.setItem(CALM_KEY, screenId());
+          } catch {}
+        }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    // let the clip start first
+    const start = () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(wait);
+      wait = setTimeout(measure, 1500);
+    };
+
+    start();
+    document.addEventListener("visibilitychange", start);
+    return () => {
+      done = true;
+      cancelAnimationFrame(raf);
+      clearTimeout(wait);
+      document.removeEventListener("visibilitychange", start);
+    };
+  }, [remembered]);
+
+  return remembered || measured;
+}
+
 /** The current channel's clip, starting (and looping back) at `start`. */
 function Feed({
   media,
@@ -67,35 +152,68 @@ function Feed({
       }}
       poster={`/games/${media}.jpg`}
     >
-      <source src={`/games/${media}.webm`} type="video/webm" />
-      <source src={`/games/${media}.mp4`} type="video/mp4" />
+      {/* the -bg clip has the saturation and a slight blur baked in
+          (scripts/make-bg-clips.sh): as CSS filters they cost a full-screen
+          pass on every frame */}
+      <source src={`/games/${media}-bg.webm`} type="video/webm" />
+      <source src={`/games/${media}-bg.mp4`} type="video/mp4" />
     </video>
   );
 }
 
+/** The blur of the sides, in canvas pixels (64 across the screen width). */
+const FILL_BLUR = 1.5;
+/** Drawn past the canvas edges, so the blur has no transparent rim. */
+const FILL_BLEED = 6;
+
 /**
  * The wide screen's sides: the feed's own frames painted small on a canvas and
  * blurred, so they never drift from the clip in the middle (a second <video>
- * would). Until the first frame, the poster stands in.
+ * would). Until the first frame, the poster stands in, on the same canvas.
+ *
+ * The blur happens on the 64x36 canvas (ctx.filter), which the browser then
+ * only scales up: a CSS blur on the full-screen element would be redone at
+ * screen resolution on every video frame. Without ctx.filter (Safari before
+ * 18), the CSS blur stays.
  */
 function FeedFill({ video, poster }: { video: HTMLVideoElement | null; poster: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [painted, setPainted] = useState(false);
+  const [canvasBlur, setCanvasBlur] = useState(true);
 
   useEffect(() => {
     const c = canvas.current;
     const ctx = c?.getContext("2d");
-    if (!video || !c || !ctx) return;
+    if (!c || !ctx) return;
+    const blurs = "filter" in ctx;
+    setCanvasBlur(blurs);
     setPainted(false);
+    let fromVideo = false;
+
+    // the middle 16:9 band of a 4:3 source, like the screen around it
+    const draw = (src: CanvasImageSource, w: number, h: number, filter: string) => {
+      const band = (w * 9) / 16;
+      if (blurs) ctx.filter = filter;
+      const b = blurs ? FILL_BLEED : 0;
+      ctx.drawImage(src, 0, (h - band) / 2, w, band, -b, -b, c.width + 2 * b, c.height + 2 * b);
+      setPainted(true);
+    };
+
+    // the poster is the plain clip; the -bg video has its saturation baked in
+    const img = new window.Image();
+    img.onload = () => {
+      if (!fromVideo) draw(img, img.naturalWidth, img.naturalHeight, `blur(${FILL_BLUR}px) saturate(1.15)`);
+    };
+    img.src = poster;
+
+    if (!video) return () => void (img.onload = null);
     let stop = false;
     let rvfc = 0;
     let raf = 0;
     const paint = () => {
       if (video.readyState < 2 || !video.videoWidth) return;
-      // the middle 16:9 band of the 4:3 clip, like the screen around it
-      const h = (video.videoWidth * 9) / 16;
-      ctx.drawImage(video, 0, (video.videoHeight - h) / 2, video.videoWidth, h, 0, 0, c.width, c.height);
-      setPainted(true);
+      fromVideo = true;
+      draw(video, video.videoWidth, video.videoHeight, `blur(${FILL_BLUR}px)`);
     };
     const hasRvfc = "requestVideoFrameCallback" in video;
     const loop = () => {
@@ -109,16 +227,15 @@ function FeedFill({ video, poster }: { video: HTMLVideoElement | null; poster: s
     video.addEventListener("seeked", paint);
     return () => {
       stop = true;
+      img.onload = null;
       if (hasRvfc) video.cancelVideoFrameCallback(rvfc);
       cancelAnimationFrame(raf);
       video.removeEventListener("seeked", paint);
     };
-  }, [video]);
+  }, [video, poster]);
 
   return (
-    <div aria-hidden className="absolute inset-0 scale-110 opacity-55 blur-2xl saturate-[1.15]">
-      {/* eslint-disable-next-line @next/next/no-img-element -- a blurred poster */}
-      <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+    <div aria-hidden className={cn("absolute inset-0 scale-110 opacity-55", !canvasBlur && "blur-2xl")}>
       <canvas
         ref={canvas}
         width={64}
@@ -140,6 +257,7 @@ export default function Hero({ stars }: { stars: number | null }) {
   const [staticBurst, setStaticBurst] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const wide = useWide();
+  const calm = useCalmGoggles();
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const cycle = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -188,7 +306,7 @@ export default function Hero({ stars }: { stars: number | null }) {
           media={media}
           start={start}
           videoRef={setVideo}
-          className="h-full w-full scale-105 object-cover opacity-55 blur-[1.5px] saturate-[1.15] md:relative md:aspect-[4/3] md:w-auto md:max-w-none md:shrink-0 md:scale-100 md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="h-full w-full scale-105 object-cover opacity-55 md:relative md:aspect-[4/3] md:w-auto md:max-w-none md:shrink-0 md:scale-100 md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         />
       </div>
 
@@ -196,20 +314,28 @@ export default function Hero({ stars }: { stars: number | null }) {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85" />
         <div className="scanlines absolute inset-0 opacity-60" />
-        <div className="noise absolute -inset-[10%] animate-noise-shift opacity-[0.07] mix-blend-screen" />
-        <div className="absolute inset-x-0 top-0 h-10 animate-roll-line bg-gradient-to-b from-transparent via-white/[0.06] to-transparent" />
+        {/* a plain blend: faint white noise looks the same as with mix-blend-screen,
+            which would re-blend everything beneath it on every frame */}
+        {/* on slow screens (useCalmGoggles) the noise holds still and the line is gone */}
+        <div className={cn("noise absolute -inset-[10%] opacity-[0.07]", !calm && "animate-noise-shift")} />
+        {!calm && (
+          <div className="absolute inset-x-0 top-0 h-10 animate-roll-line bg-gradient-to-b from-transparent via-white/[0.06] to-transparent" />
+        )}
         <div className="vignette absolute inset-0" />
         <div
           className={cn(
-            "noise absolute -inset-[10%] animate-noise-shift bg-[length:160px_160px] transition-opacity duration-100",
-            staticBurst ? "opacity-90" : "opacity-0",
+            "noise absolute -inset-[10%] bg-[length:160px_160px] transition-opacity duration-100",
+            // animated only while it shows
+            staticBurst ? "animate-noise-shift opacity-90" : "opacity-0",
           )}
         />
         <div className={cn("absolute inset-0 bg-white/10 transition-opacity duration-100", staticBurst ? "opacity-100" : "opacity-0")} />
       </div>
 
-      {/* OSD, drawn with Betaflight's own font */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 select-none text-[18px] drop-shadow-[0_0_2px_rgba(0,0,0,0.6)] md:text-[27px] xl:text-[36px]">
+      {/* OSD, drawn with Betaflight's own font. The shadow goes on each group,
+          not on this full-screen box: a filter there is a full-screen pass on
+          every frame (on a 4K screen with an integrated GPU, half the frame time). */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 select-none text-[18px] md:text-[27px] xl:text-[36px] [&>*]:drop-shadow-[0_0_2px_rgba(0,0,0,0.6)]">
         <div className="absolute left-4 top-20 flex flex-col gap-1 sm:left-8 lg:left-12">
           <Osd text={`${SYM.LINK_QUALITY}2:99`} />
           <Osd text={`${SYM.RSSI}98`} className="hidden sm:inline-flex" />

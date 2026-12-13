@@ -86,22 +86,23 @@ export function FeedBackdrop({ media }: { media?: string }) {
       {media && (
         <div className="absolute inset-0 -z-20">
           <video
-            className="h-full w-full scale-105 object-cover opacity-45 blur-[3px] saturate-[1.15]"
+            className="h-full w-full scale-105 object-cover opacity-45"
             autoPlay
             muted
             loop
             playsInline
             poster={`/games/${media}.jpg`}
           >
-            <source src={`/games/${media}.webm`} type="video/webm" />
-            <source src={`/games/${media}.mp4`} type="video/mp4" />
+            {/* blur and saturation baked in (scripts/make-bg-clips.sh) */}
+            <source src={`/games/${media}-bg.webm`} type="video/webm" />
+            <source src={`/games/${media}-bg.mp4`} type="video/mp4" />
           </video>
         </div>
       )}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/90" />
         <div className="scanlines absolute inset-0 opacity-60" />
-        <div className="noise absolute -inset-[10%] animate-noise-shift opacity-[0.06] mix-blend-screen" />
+        <div className="noise absolute -inset-[10%] animate-noise-shift opacity-[0.06]" />
         <div className="absolute left-1/2 top-1/3 h-80 w-[48rem] max-w-full -translate-x-1/2 rounded-full bg-blue-900/40 blur-3xl" />
         <div className="vignette absolute inset-0" />
       </div>
