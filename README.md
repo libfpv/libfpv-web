@@ -47,3 +47,14 @@ Each game's page, card and home-page row shows its views (👁) and downloads (c
 
 `docker-compose.yml` bind-mounts `./data/stats`: create it first, writable by the container's user. If it isn't writable, the counters still work but only in memory (logged once) and reset on restart.
 
+## License
+
+GPL-3.0-or-later ([LICENSE](LICENSE)), like libfpv.
+
+These files are taken from Betaflight's OSD font, `default.mcm` from [Betaflight Configurator](https://github.com/betaflight/betaflight-configurator) (`resources/osd/2/default.mcm`, GPL-3.0), the same file as libfpv's `assets/fonts/betaflight-default.mcm`:
+
+- `public/osd-font.png`: the whole font as a 16x16 sprite sheet, made by `scripts/mcm-to-png.py`.
+- `public/libfpv-logo.svg`: the logo, the glyphs `LIBFPV` from that font (the same file as libfpv's `docs/img/libfpv-logo.svg`).
+- `public/libfpv-icon.svg`, `public/libfpv-icon.png` and the favicon `src/app/icon.png`: the icon, `LIB` over `FPV` in the same glyphs (libfpv's `docs/img/libfpv-icon.*`).
+
+The site's footer says so too. Game names, footage and stills belong to their owners. The mods offered for download have their own licenses, listed in each ZIP and install guide.
