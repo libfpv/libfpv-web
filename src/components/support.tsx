@@ -11,7 +11,7 @@ import { tags } from "@/lib/rich";
 
 // The perks, as listed in libfpv's overlay Kamikaze tab (LIBFPV_KAMIKAZE_PROMOTE).
 // The Kamikaze perk is a prebuilt LIBFPV_KAMIKAZE=ON build, not locked code: anyone can compile it.
-// The supporters perk: libfpv's tools/patreon-supporters.py lists the patrons on the 5 EUR tier and up
+// The supporters perk: libfpv's tools/patreon-supporters.py lists the patrons on the 3 EUR tier and up
 // in its README and the overlay's About tab. An odd count, so the last perk spans both columns.
 // Text: support.perks.<id> in dicts/<locale>.json.
 const perks = [
