@@ -50,3 +50,15 @@ On the VPS, `docker-compose.yml` bind-mounts `./data/stats` writable; the contai
 ## Deploy
 
 Every push to `main` runs `.github/workflows/deploy.yml`: lint + build, then SSH as `deploy@hammerill.com`, whose key may only run `/usr/local/bin/deploy-libfpv-web` (as `kyrylo`). That checks the commit out in `~/dockers/docker-libfpv` and runs `docker compose up -d --build`. The container listens on `127.0.0.1:3010`, behind `docker-nginx` (`confs/00-libfpv.com.conf`). The Let's Encrypt cert (`libfpv.com`, `www.libfpv.com`, HTTP-01 webroot) renews from `kyrylo`'s crontab. Manual redeploy on the VPS: `./rebuild.sh`.
+
+## License
+
+GPL-3.0-or-later ([LICENSE](LICENSE)), like libfpv.
+
+These files are taken from Betaflight's OSD font, `default.mcm` from [Betaflight Configurator](https://github.com/betaflight/betaflight-configurator) (`resources/osd/2/default.mcm`, GPL-3.0), the same file as libfpv's `assets/fonts/betaflight-default.mcm`:
+
+- `public/osd-font.png`: the whole font as a 16x16 sprite sheet, made by `scripts/mcm-to-png.py`.
+- `public/libfpv-logo.svg`: the logo, the glyphs `LIBFPV` from that font (the same file as libfpv's `docs/img/libfpv-logo.svg`).
+- `public/libfpv-icon.svg`, `public/libfpv-icon.png` and the favicon `src/app/icon.png`: the icon, `LIB` over `FPV` in the same glyphs (libfpv's `docs/img/libfpv-icon.*`).
+
+The site's footer says so too. Game names, footage and stills belong to their owners. The mods offered for download have their own licenses, listed in each ZIP and install guide.

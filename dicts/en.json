@@ -510,9 +510,10 @@
     "games": "Games",
     "project": "Project",
     "source": "Source code",
+    "siteSource": "Website source",
     "integration": "Integration guide",
     "blog": "How libfpv was made",
-    "license": "© {year} Hammerill. libfpv is GPL-3.0-or-later.",
+    "license": "© {year} Hammerill. libfpv and this website are GPL-3.0-or-later. The OSD font, the logo and the icon come from Betaflight Configurator (GPL-3.0).",
     "disclaimer": "Not affiliated with Betaflight or any game publisher. Game names and footage belong to their owners."
   }
 }

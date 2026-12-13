@@ -71,6 +71,11 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href={links.siteSource} target="_blank" rel="noreferrer" className="transition hover:text-foreground">
+                {t("siteSource")}
+              </a>
+            </li>
+            <li>
               <a href={links.docs.integration} target="_blank" rel="noreferrer" className="transition hover:text-foreground">
                 {t("integration")}
               </a>
