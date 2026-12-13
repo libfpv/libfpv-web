@@ -25,6 +25,8 @@ ffmpeg -ss 1.5 -i in.gif -frames:v 1 -q:v 3 public/games/NAME.jpg
 
 From a video instead of a GIF, the clip can be sharper at the same size (BeamNG's: the first 30 s of a 4:3 recording, 640x480 at 30 fps, two-pass to about 1000k for H.264 and 750k for VP9, ~3-4 MB each).
 
+Then run `scripts/make-bg-clips.sh` (or `scripts/make-bg-clips.sh NAME` to remake one): it makes `NAME-bg.{webm,mp4}`, the copy the backdrops play (home hero, game page headers), with their saturation and slight blur baked in. As CSS filters on a full-screen video they cost a full-screen pass on every frame, which slows 4K screens down.
+
 ## Hosted downloads
 
 A game with `hosted: true` in `src/data/games.ts` (RDR2, BeamNG.drive) is distributed only here, not on GitHub. Its release pipeline uploads three files to `<LIBFPV_DOWNLOADS_DIR>/<id>/` (`src/lib/downloads.ts`): the ZIP, `INSTALL.md` and `release.json` (build number, date, mod and libfpv commits, libfpv version, size and SHA-256 of each file). The game's page shows that build, `/games/<id>/install` renders the guide (Markdown, English only, no raw HTML), and the ZIP is at `/downloads/<id>/<file>`. Both pages read the files on every request, so a new build shows without redeploying the site.
