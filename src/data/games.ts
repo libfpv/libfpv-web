@@ -130,7 +130,6 @@ export const games: Game[] = [
     kamikaze: false,
     controls: [launch, back, respawn, cameras("V"), overlay],
     gallery: stills,
-    heroMedia: "sm64-hero",
     webBuild: "https://sm64ex-fpv.hammerill.com",
     webSteps: [["Space", "Space"], [], ["F7"]],
   },
@@ -162,7 +161,6 @@ export const games: Game[] = [
       { keys: ["G"], action: "grab" },
     ],
     gallery: stills,
-    heroStart: 1,
   },
   {
     id: "rdr2",
