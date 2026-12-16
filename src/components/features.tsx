@@ -67,7 +67,7 @@ export const features: Feature[] = [
   { id: "radio", icon: Gamepad2 },
   { id: "stand-in", icon: UserRound, wide: true, absent: ["beamng"], notes: ["gtaiv"] },
   { id: "pilot-view", icon: Footprints },
-  { id: "video", icon: Tv, wide: true, pending: ["portal2"] },
+  { id: "video", icon: Tv, wide: true },
   { id: "wind", icon: Wind },
   { id: "damage", icon: Flame },
   { id: "presets", icon: Boxes },
