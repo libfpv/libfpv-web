@@ -14,7 +14,7 @@ import StarCount from "@/components/star-count";
 import Osd, { SYM } from "@/components/osd";
 import { tags } from "@/lib/rich";
 
-const CYCLE_MS = 10000;
+const CYCLE_MS = 12000;
 const STATIC_MS = 380;
 
 function pad(n: number) {
