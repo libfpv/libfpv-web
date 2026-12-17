@@ -8,7 +8,7 @@ import { tags } from "@/lib/rich";
 import GameCounters from "@/components/game-counters";
 import GameVideo from "@/components/game-video";
 
-/** A game's clip in a goggle frame: channel, LIVE and the mod's name on the OSD. */
+/** A game's clip in a goggle frame: LIVE and the mod's name on the OSD. */
 export function Screen({ game, className }: { game: Game; className?: string }) {
   return (
     <div className={cn("group relative", className)}>
@@ -17,9 +17,6 @@ export function Screen({ game, className }: { game: Game; className?: string }) 
         <GameVideo media={game.media} title={game.title} className="transition duration-700 group-hover:scale-[1.03]" />
         <div aria-hidden className="scanlines pointer-events-none absolute inset-0 opacity-30" />
         <div aria-hidden className="vignette pointer-events-none absolute inset-0 opacity-50" />
-        <div aria-hidden className="osd-text pointer-events-none absolute left-3 top-2 text-lg sm:text-xl">
-          CH {game.channel}
-        </div>
         <div aria-hidden className="osd-text pointer-events-none absolute right-3 top-2 text-lg sm:text-xl">
           <span className="animate-blink text-red-400">●</span> LIVE
         </div>
@@ -125,7 +122,6 @@ export function GameCard({ game, className }: { game: Game; className?: string }
         <GameVideo media={game.media} title={game.title} className="transition duration-700 group-hover:scale-[1.04]" />
         <div aria-hidden className="scanlines pointer-events-none absolute inset-0 opacity-30" />
         <div aria-hidden className="vignette pointer-events-none absolute inset-0 opacity-50" />
-        <div aria-hidden className="osd-text pointer-events-none absolute left-3 top-2 text-lg">CH {game.channel}</div>
         <div aria-hidden className="osd-text pointer-events-none absolute bottom-2 left-3 text-lg">{game.repoName}</div>
       </div>
       <div className="flex flex-1 flex-col p-5">
