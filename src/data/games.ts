@@ -50,7 +50,8 @@ export type Game = {
    */
   runtime?: boolean;
   /**
-   * Media in /public/games: <media>.mp4, .webm and .jpg (poster). Every clip
+   * Media in /public/games: <media>.mp4, .webm and .jpg (poster: the clip's
+   * exact first frame, see AGENTS.md "Clip posters"). Every clip
    * and gallery still is 4:3 (MEDIA_ASPECT): clips 640x480, stills 800x600.
    * A 16:9 recording is cropped to its centre, where libfpv's OSD lives.
    */
@@ -98,7 +99,10 @@ export type Game = {
   gallery?: string[];
   /** Media used in the hero carousel instead of `media` (e.g. a pre-trimmed copy). */
   heroMedia?: string;
-  /** Seconds to skip at the start of the clip in the hero carousel. */
+  /**
+   * Seconds to skip at the start of the clip in the hero carousel. The poster
+   * must then be the frame at this time (AGENTS.md "Clip posters").
+   */
   heroStart?: number;
 };
 
