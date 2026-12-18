@@ -70,7 +70,6 @@ export default function Social() {
                 >
                   <GameVideo media={c.media} title={c.game} className="transition duration-700 group-hover:scale-105" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/85" />
-                  <div aria-hidden className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
 
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                     <div className="flex items-center gap-2">
