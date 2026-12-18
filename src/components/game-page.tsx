@@ -15,6 +15,7 @@ import Gallery, { type GalleryItem } from "@/components/gallery";
 import GameCounters, { DownloadLink, FileDownloads } from "@/components/game-counters";
 import RuntimeDownload from "@/components/runtime-download";
 import WebBuild from "@/components/web-build";
+import { VideoSync } from "@/components/video-sync";
 import { Button } from "@/components/ui/button";
 import { GithubIcon, PatreonIcon } from "@/components/icons";
 
@@ -33,85 +34,87 @@ function Hero({ game, release }: { game: Game; release: Release | null }) {
   const td = useTranslations(`gameData.${game.id}`);
   return (
     <section id="top" className="relative isolate overflow-hidden bg-black text-white">
-      <FeedBackdrop media={game.media} />
-      <div className="container grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-36">
-        <div>
-          <nav aria-label={t("breadcrumb")} className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-white/60">
-            <Link href="/games" className="transition hover:text-white">
-              {t("allGames")}
-            </Link>
-            <ChevronRight className="size-4" aria-hidden />
-            <span className="text-white/90" aria-current="page">
-              {game.short}
-            </span>
-          </nav>
+      <VideoSync>
+        <FeedBackdrop media={game.media} follow />
+        <div className="container grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-36">
+          <div>
+            <nav aria-label={t("breadcrumb")} className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-white/60">
+              <Link href="/games" className="transition hover:text-white">
+                {t("allGames")}
+              </Link>
+              <ChevronRight className="size-4" aria-hidden />
+              <span className="text-white/90" aria-current="page">
+                {game.short}
+              </span>
+            </nav>
 
-          <h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">{game.title}</h1>
-          <p className="mt-2 text-xl font-medium text-amber-300">{td.rich("subtitle", tags)}</p>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">{td.rich("pitch", tags)}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <GameTags game={game} dark />
-            <GameCounters id={game.id} view dark />
-          </div>
+            <h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">{game.title}</h1>
+            <p className="mt-2 text-xl font-medium text-amber-300">{td.rich("subtitle", tags)}</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">{td.rich("pitch", tags)}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <GameTags game={game} dark />
+              <GameCounters id={game.id} view dark />
+            </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            {release ? (
-              <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
-                <a href="#download">
-                  <Download />
-                  {t("downloadButton")}
-                </a>
-              </Button>
-            ) : (
-              game.webBuild && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {release ? (
                 <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
+                  <a href="#download">
+                    <Download />
+                    {t("downloadButton")}
+                  </a>
+                </Button>
+              ) : (
+                game.webBuild && (
+                  <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
+                    <a href="#play">
+                      <Globe />
+                      {t("playBrowser")}
+                    </a>
+                  </Button>
+                )
+              )}
+              {release && game.webBuild && (
+                <Button asChild size="lg" variant="glass">
                   <a href="#play">
                     <Globe />
                     {t("playBrowser")}
                   </a>
                 </Button>
-              )
-            )}
-            {release && game.webBuild && (
-              <Button asChild size="lg" variant="glass">
-                <a href="#play">
-                  <Globe />
-                  {t("playBrowser")}
-                </a>
-              </Button>
-            )}
-            {game.video && (
-              <Button asChild size="lg" variant="glass">
-                <a href={game.video} target="_blank" rel="noreferrer">
-                  <Youtube />
-                  {tg("watchVideo")}
-                </a>
-              </Button>
-            )}
-            {game.repo ? (
-              <Button asChild size="lg" variant="glass">
-                <a href={game.repo} target="_blank" rel="noreferrer">
-                  <GithubIcon className="size-5" />
-                  {t("source")}
-                </a>
-              </Button>
-            ) : (
-              release?.hosted && (
+              )}
+              {game.video && (
                 <Button asChild size="lg" variant="glass">
-                  <Link href={release.page}>
-                    <BookOpen />
-                    {t("download.guide")}
-                  </Link>
+                  <a href={game.video} target="_blank" rel="noreferrer">
+                    <Youtube />
+                    {tg("watchVideo")}
+                  </a>
                 </Button>
-              )
-            )}
+              )}
+              {game.repo ? (
+                <Button asChild size="lg" variant="glass">
+                  <a href={game.repo} target="_blank" rel="noreferrer">
+                    <GithubIcon className="size-5" />
+                    {t("source")}
+                  </a>
+                </Button>
+              ) : (
+                release?.hosted && (
+                  <Button asChild size="lg" variant="glass">
+                    <Link href={release.page}>
+                      <BookOpen />
+                      {t("download.guide")}
+                    </Link>
+                  </Button>
+                )
+              )}
+            </div>
           </div>
-        </div>
 
-        <Reveal delay={120}>
-          <Screen game={game} />
-        </Reveal>
-      </div>
+          <Reveal delay={120}>
+            <Screen game={game} />
+          </Reveal>
+        </div>
+      </VideoSync>
     </section>
   );
 }

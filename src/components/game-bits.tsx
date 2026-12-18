@@ -6,6 +6,7 @@ import { Link } from "@/navigation";
 import { cn } from "@/lib/utils";
 import { tags } from "@/lib/rich";
 import GameCounters from "@/components/game-counters";
+import BackdropVideo from "@/components/backdrop-video";
 import GameVideo from "@/components/game-video";
 
 /** A game's clip in a goggle frame: LIVE and the mod's name on the OSD. */
@@ -75,25 +76,15 @@ export function GameTags({ game, dark, className }: { game: Game; dark?: boolean
 
 /**
  * The goggles behind a page's hero: a blurred game feed (or none), scanlines,
- * analog noise and a vignette, like the home page's hero but calmer.
+ * analog noise and a vignette, like the home page's hero but calmer. With
+ * `follow`, the feed keeps in step with the clip leading its `VideoSync`.
  */
-export function FeedBackdrop({ media }: { media?: string }) {
+export function FeedBackdrop({ media, follow }: { media?: string; follow?: boolean }) {
   return (
     <>
       {media && (
         <div className="absolute inset-0 -z-20">
-          <video
-            className="h-full w-full scale-105 object-cover opacity-45"
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={`/games/${media}.jpg`}
-          >
-            {/* blur and saturation baked in (scripts/make-bg-clips.sh) */}
-            <source src={`/games/${media}-bg.webm`} type="video/webm" />
-            <source src={`/games/${media}-bg.mp4`} type="video/mp4" />
-          </video>
+          <BackdropVideo media={media} follow={follow} />
         </div>
       )}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
