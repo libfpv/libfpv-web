@@ -1,14 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
+import { useLeadRef } from "@/components/video-sync";
 
 /** A muted looping clip that only plays while it is on screen. */
 export default function GameVideo({ media, title, className }: { media: string; title: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const t = useTranslations("games");
+  // inside a VideoSync, this clip leads the page's backdrop
+  const setLead = useLeadRef();
+  const setRef = useCallback(
+    (v: HTMLVideoElement | null) => {
+      ref.current = v;
+      setLead?.(v);
+    },
+    [setLead],
+  );
 
   useEffect(() => {
     const v = ref.current;
@@ -26,7 +36,7 @@ export default function GameVideo({ media, title, className }: { media: string; 
 
   return (
     <video
-      ref={ref}
+      ref={setRef}
       className={cn("h-full w-full object-cover", className)}
       muted
       loop
