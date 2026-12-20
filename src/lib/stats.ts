@@ -122,3 +122,10 @@ export async function addDownload(game: Game, file: string) {
   s.files[file] = (s.files[file] ?? 0) + 1;
   changed();
 }
+
+/** Counts a download of a build made from the player's own ROM (lib/builds.ts): the game's total only. */
+export async function addBuildDownload(game: Game) {
+  await load();
+  entry(game).downloads++;
+  changed();
+}

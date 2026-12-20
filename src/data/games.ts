@@ -16,6 +16,30 @@ export type Download = {
   platform: string;
 };
 
+/** A system libfpv.com can build a mod for from the player's own ROM (`romBuild`). */
+export type BuildPlatform = "windows" | "macos" | "linux" | "vita";
+
+/**
+ * Builds from the player's own ROM, for a mod whose download would contain the
+ * game's assets (a decompilation): /games/<id>/build takes the ROM and a
+ * system, and a build worker (the mod's `workflow` on GitHub Actions, or a
+ * local command when testing) builds the package for that one player
+ * (lib/builds.ts).
+ */
+export type RomBuild = {
+  /** What it builds for, in the order shown, and the package each one makes. */
+  platforms: Partial<Record<BuildPlatform, { file: string }>>;
+  /** The one ROM it builds from: its name and SHA-1 as a big-endian .z64, and its size. */
+  rom: { name: string; sha1: string; size: number };
+  /** Other dumps of the game, recognized to tell the player what's wrong: SHA-1 (.z64) → a key of romBuild.rom in the dicts. */
+  otherRoms: Record<string, string>;
+  /** The workflow file in the mod's repository, and the branch it is dispatched on. */
+  workflow: string;
+  ref: string;
+  /** The libfpv the workflow builds with (its repository and branch): with `ref`, what makes a cached package current. */
+  libfpv: { repo: string; ref: string };
+};
+
 /** A default key and what it does: gamePage.controls.actions.<action> in dicts/*.json. */
 export type Control = { keys: string[]; action: string };
 
@@ -104,6 +128,8 @@ export type Game = {
    * must then be the frame at this time (AGENTS.md "Clip posters").
    */
   heroStart?: number;
+  /** The player builds the mod from their own ROM on /games/<id>/build. */
+  romBuild?: RomBuild;
 };
 
 const stills = ["1.jpg", "2.jpg", "3.jpg", "4.jpg"];
@@ -125,7 +151,7 @@ export const games: Game[] = [
     repo: "https://github.com/hammerill/sm64ex-fpv",
     repoName: "sm64ex-fpv",
     media: "sm64",
-    platforms: ["PC", "Web"],
+    platforms: ["Windows", "macOS", "Linux", "PS Vita", "Web"],
     status: "playable",
     video: "https://www.youtube.com/watch?v=rRNXeNIIXfI",
     channel: "R1",
@@ -136,6 +162,24 @@ export const games: Game[] = [
     gallery: stills,
     webBuild: "https://sm64ex-fpv.hammerill.com",
     webSteps: [["Space", "Space"], [], ["F7"]],
+    romBuild: {
+      platforms: {
+        windows: { file: "sm64ex-fpv-windows.zip" },
+        macos: { file: "sm64ex-fpv-macos.zip" },
+        linux: { file: "sm64ex-fpv-linux.tar.gz" },
+        vita: { file: "sm64ex-fpv.vpk" },
+      },
+      // sm64ex-fpv's sm64.<version>.sha1
+      rom: { name: "Super Mario 64 (USA)", sha1: "9bef1128717f958171a4afac3ed78ee2bb4e86ce", size: 8 * 1024 * 1024 },
+      otherRoms: {
+        "8a20a5c83d6ceb0f0506cfc9fa20d8f438cafe51": "jp",
+        "4ac5721683d0e0b6bbb561b58a71740845dceea9": "eu",
+        "3f319ae697533a255a1003d09202379d78d5a2e0": "sh",
+      },
+      workflow: "rom-build.yml",
+      ref: "nightly",
+      libfpv: { repo: "hammerill/libfpv", ref: "main" },
+    },
   },
   {
     id: "portal2",

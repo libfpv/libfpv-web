@@ -83,6 +83,7 @@
     "breadcrumb": "Fil d’Ariane",
     "allGames": "Jeux",
     "downloadButton": "Télécharger",
+    "buildButton": "Le compiler à partir de votre ROM",
     "download": {
       "eyebrow": "Télécharger",
       "title": "Installez libfpv pour {game}.",
@@ -108,6 +109,9 @@
       "sourceBody": "Aucun fichier du jeu ne peut être distribué, donc sur PC vous le compilez vous-même à partir de votre propre copie du jeu. Ou oubliez tout ça et volez dans la version web, ici même.",
       "playBrowser": "Jouer dans le navigateur",
       "buildSource": "Comment le compiler",
+      "romTitle": "Apportez votre ROM, recevez le jeu",
+      "romBody": "Aucun fichier du jeu ne peut être distribué, alors libfpv.com compile {game} pour vous à partir de votre propre ROM<nbsp></nbsp>: pour Windows, macOS, Linux ou une PS Vita hackée, en quelques minutes. Ou volez simplement dans la version web, ici même.",
+      "romButton": "Compiler à partir de votre ROM",
       "runtime": {
         "name": "Runtime libfpv",
         "badge": "À installer d’abord",
@@ -187,6 +191,124 @@
     "englishOnly": "Ce guide n’existe qu’en anglais.",
     "noBuild": "Aucun build n’a encore été publié. Revenez bientôt."
   },
+  "romBuild": {
+    "metaTitle": "Compilez {game} avec un drone à partir de votre ROM",
+    "metaDescription": "Apportez votre propre ROM de {game} et recevez le jeu avec le drone FPV de libfpv, compilé pour Windows, macOS, Linux ou la PS Vita.",
+    "eyebrow": "Compiler à partir de votre ROM",
+    "title": "{game} avec un drone, compilé pour vous",
+    "lead": "Personne n’a le droit de distribuer le jeu lui-même<nbsp></nbsp>: vous apportez donc la ROM de votre propre cartouche (<b>{rom}</b>), et libfpv.com compile le jeu autour, drone compris, pour votre système. Cela prend quelques minutes.",
+    "back": "Retour à {game}",
+    "offline": "La compilation est indisponible pour le moment. Revenez un peu plus tard.",
+    "steps": {
+      "rom": "Votre ROM",
+      "platform": "Votre système",
+      "build": "Compiler"
+    },
+    "drop": {
+      "title": "Déposez votre ROM ici",
+      "or": "ou cliquez pour choisir le fichier",
+      "checking": "Vérification de la ROM…",
+      "formats": "<b>{name}</b>, en fichier .z64, .n64 ou .v64<nbsp></nbsp>: l’ordre des octets n’a pas d’importance. Si elle est dans une archive, décompressez-la d’abord. Elle est vérifiée ici même, dans votre navigateur, avant tout envoi."
+    },
+    "rom": {
+      "ok": "{name}<nbsp></nbsp>: c’est la bonne",
+      "jp": "C’est la version japonaise<nbsp></nbsp>: seule <b>{name}</b> fonctionne.",
+      "eu": "C’est la version européenne<nbsp></nbsp>: seule <b>{name}</b> fonctionne.",
+      "sh": "C’est l’édition Shindou<nbsp></nbsp>: seule <b>{name}</b> fonctionne.",
+      "archive": "C’est une archive<nbsp></nbsp>: décompressez-la et choisissez la ROM qu’elle contient.",
+      "notRom": "Ce n’est pas une ROM N64.",
+      "size": "Ce n’est pas une ROM de Super Mario 64<nbsp></nbsp>: elle devrait faire 8<nbsp></nbsp>Mo.",
+      "unknown": "Ce n’est pas l’original <b>{name}</b><nbsp></nbsp>: peut-être un hack, une traduction ou un mauvais dump."
+    },
+    "platforms": {
+      "windows": {
+        "name": "Windows",
+        "note": "Windows 10 ou 11, 64 bits"
+      },
+      "macos": {
+        "name": "macOS",
+        "note": "Apple Silicon, macOS 14 ou plus récent"
+      },
+      "linux": {
+        "name": "Linux",
+        "note": "x86-64, avec SDL2 installé"
+      },
+      "vita": {
+        "name": "PS Vita",
+        "note": "Avec HENkaku ou Ensō, s’installe en VPK"
+      }
+    },
+    "privacy": "Si cette compilation a déjà été faite à partir d’une ROM identique, vous la recevez tout de suite et votre ROM n’est pas gardée du tout. Sinon, elle est envoyée à la machine de compilation (GitHub Actions) uniquement pour la compiler, et supprimée dès la fin de la compilation<nbsp></nbsp>; le journal de compilation est public mais ne montre rien de la ROM. Ce que vous recevez contient les ressources du jeu<nbsp></nbsp>: c’est pour vous, merci de ne pas le partager.",
+    "submit": "Compiler",
+    "uploading": "Envoi de votre ROM… {percent}<nbsp></nbsp>%",
+    "needRom": "Choisissez d’abord votre ROM.",
+    "needPlatform": "Choisissez votre système.",
+    "errors": {
+      "rate": "Vous avez lancé plusieurs compilations dans l’heure<nbsp></nbsp>: attendez un peu avant la suivante.",
+      "busy": "Toutes les machines de compilation sont occupées<nbsp></nbsp>: réessayez dans quelques minutes.",
+      "dispatch": "La compilation n’a pas pu démarrer. Réessayez plus tard.",
+      "offline": "La compilation est indisponible pour le moment. Revenez un peu plus tard.",
+      "bad": "Quelque chose clochait dans la requête<nbsp></nbsp>: rechargez la page et réessayez.",
+      "network": "Impossible de joindre libfpv.com<nbsp></nbsp>: vérifiez votre connexion et réessayez.",
+      "generic": "Une erreur s’est produite. Réessayez."
+    },
+    "recent": "Vos compilations des dernières 24<nbsp></nbsp>heures",
+    "status": {
+      "loading": "Chargement de votre compilation…",
+      "cached": "Prêt tout de suite<nbsp></nbsp>: cette compilation a déjà été faite à partir de la même ROM que la vôtre, octet pour octet, c’est donc exactement ce que donnerait la compilation de la vôtre. Votre ROM n’a pas été gardée.",
+      "shared": "Quelqu’un a demandé cette même compilation juste avant vous<nbsp></nbsp>: la vôtre en vient, elle sera donc prête plus tôt.",
+      "queued": "En attente d’une machine de compilation",
+      "building": "Compilation…",
+      "done": "Votre jeu est prêt",
+      "failed": "La compilation a échoué",
+      "missing": "Cette compilation n’existe plus",
+      "missingBody": "Elle n’existe pas, ou elle date de plus d’un jour<nbsp></nbsp>: les compilations sont gardées 24<nbsp></nbsp>heures. Pour en lancer une nouvelle, il suffit de redonner votre ROM.",
+      "new": "Lancer une nouvelle compilation",
+      "typical": "Cela prend en général 5 à 15<nbsp></nbsp>minutes. Vous pouvez fermer cette page<nbsp></nbsp>: revenez avec le même lien (copiez-le ci-dessous) pour télécharger votre jeu.",
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "log": "Journal de compilation",
+      "download": "Télécharger pour {platform}",
+      "expires": "Disponible jusqu’au {date}.",
+      "again": "Réessayer",
+      "another": "Compiler pour un autre système",
+      "failedBody": "La machine de compilation a rencontré un problème. Ce n’est pas votre ROM<nbsp></nbsp>: elle a été vérifiée. Réessayez, et si l’échec se répète, ouvrez une issue sur GitHub avec le lien du journal de compilation.",
+      "timeout": "La machine de compilation n’a pas répondu à temps. Réessayez.",
+      "steps": {
+        "start": "Démarrage d’une machine de compilation",
+        "rom": "Réception de votre ROM",
+        "libfpv": "Compilation de libfpv",
+        "game": "Compilation du jeu",
+        "package": "Empaquetage",
+        "upload": "Renvoi ici"
+      }
+    },
+    "install": {
+      "title": "Installer et voler",
+      "windows": [
+        "Décompressez <code>sm64ex-fpv-windows.zip</code> où vous voulez, par exemple dans vos Documents.",
+        "Ouvrez <b>sm64ex-fpv.exe</b>. Le programme n’est pas signé, Windows SmartScreen peut donc le bloquer<nbsp></nbsp>: cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.",
+        "Chargez une sauvegarde, attendez Mario et appuyez sur <b>F7</b> pour lancer le drone. <b>F8</b> ouvre ses réglages<nbsp></nbsp>: radio, rates, caméra. Tout le reste<nbsp></nbsp>: <docs>le mode drone</docs>."
+      ],
+      "macos": [
+        "Décompressez <code>sm64ex-fpv-macos.zip</code> et déplacez <b>SM64EX FPV</b> dans Applications.",
+        "L’app n’est pas notariée<nbsp></nbsp>: la première fois, faites un clic droit dessus, choisissez <b>Ouvrir</b>, puis encore <b>Ouvrir</b>. (Ou lancez <code>xattr -dr com.apple.quarantine \"/Applications/SM64EX FPV.app\"</code>.)",
+        "Chargez une sauvegarde, attendez Mario et appuyez sur <b>F7</b> pour lancer le drone. <b>F8</b> ouvre ses réglages<nbsp></nbsp>: radio, rates, caméra. Tout le reste<nbsp></nbsp>: <docs>le mode drone</docs>."
+      ],
+      "linux": [
+        "Extrayez-le<nbsp></nbsp>: <code>tar xzf sm64ex-fpv-linux.tar.gz</code>.",
+        "Il utilise la SDL2 de votre système<nbsp></nbsp>: sur Debian ou Ubuntu, <code>sudo apt install libsdl2-2.0-0</code>.",
+        "Lancez <code>./sm64ex-fpv/sm64ex-fpv</code>, chargez une sauvegarde, attendez Mario et appuyez sur <b>F7</b> pour lancer le drone. <b>F8</b> ouvre ses réglages. Tout le reste<nbsp></nbsp>: <docs>le mode drone</docs>."
+      ],
+      "vita": [
+        "Votre Vita a besoin de HENkaku ou d’Ensō, et de VitaShell<nbsp></nbsp>: <hacks>vita.hacks.guide</hacks> explique comment.",
+        "Copiez <code>sm64ex-fpv.vpk</code> sur la Vita (mode USB ou FTP de VitaShell) et installez-le depuis VitaShell.",
+        "Une seule fois, comme pour tout jeu vitaGL, extrayez le compilateur de shaders<nbsp></nbsp>: <shacc>libshacccg.suprx</shacc>. Sans lui, le jeu le signale et se ferme.",
+        "Lancez <b>SM64 FPV</b>. Select lance le drone, et deux doigts sur l’écran ouvrent ses réglages. Tout le reste<nbsp></nbsp>: <docs>le mode drone</docs>.",
+        "Vous volez déjà avec libfpv sur PC<nbsp></nbsp>? Copiez son dossier libfpv (<code>%APPDATA%\\libfpv</code> sous Windows, <code>~/Library/Application Support/libfpv</code> sous macOS, <code>~/.config/libfpv</code> sous Linux) dans <code>ux0:data/libfpv</code> sur la Vita, jeu PC fermé<nbsp></nbsp>: les réglages Betaflight de vos quads, de la radio et du drone suivent. Ça marche dans les deux sens, avec n’importe quel jeu libfpv."
+      ]
+    }
+  },
   "gameData": {
     "sm64": {
       "subtitle": "Mario a un drone maintenant",
@@ -200,8 +322,8 @@
       "steps": ["charger une sauvegarde", "attendre Mario", "lancer le drone"],
       "requirements": [
         "Pour la version web<nbsp></nbsp>: rien d’autre qu’un navigateur",
-        "Sur PC<nbsp></nbsp>: votre propre ROM de Super Mario 64, pour compiler le jeu avec libfpv",
-        "Windows, Linux ou macOS (avec une app Mac)"
+        "Pour tout le reste<nbsp></nbsp>: votre propre ROM de Super Mario 64 (USA), à partir de laquelle libfpv.com compile le jeu",
+        "Windows 10 ou 11, macOS 14+ sur Apple Silicon, Linux, ou une PS Vita avec HENkaku ou Ensō"
       ]
     },
     "gtaiv": {
