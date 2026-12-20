@@ -73,6 +73,8 @@ export type Job = {
   detail?: string;
   /** The worker's log (a GitHub Actions run). */
   runUrl?: string;
+  /** The GitHub Actions run's API address, to notice a run that died without a word (see checkRun). */
+  runApi?: string;
   created: number;
   updated: number;
   finished?: number;
@@ -88,7 +90,7 @@ export type Job = {
 export type Commits = { mod: string; libfpv: string };
 
 /** What the player's page gets: `shared` when it follows someone else's build. */
-export type PublicJob = Omit<Job, "key" | "follows"> & { shared?: boolean; expires?: number; now: number };
+export type PublicJob = Omit<Job, "key" | "follows" | "runApi"> & { shared?: boolean; expires?: number; now: number };
 
 export class BuildError extends Error {
   constructor(
@@ -153,6 +155,8 @@ type Store = {
   jobs: Map<string, Job>;
   loaded: Promise<void> | null;
   locks: Map<string, Promise<unknown>>;
+  /** When each job's GitHub run was last looked at. */
+  runChecks: Map<string, number>;
   /** Start times of each visitor's builds in the last hour. */
   starts: Map<string, number[]>;
   lastSweep: number;
@@ -162,7 +166,7 @@ type Store = {
 
 // Route handlers may each get their own copy of this module: share one store.
 const g = globalThis as typeof globalThis & { __libfpvBuilds?: Store };
-const store: Store = (g.__libfpvBuilds ??= { jobs: new Map(), loaded: null, locks: new Map(), starts: new Map(), lastSweep: 0, heads: new Map() });
+const store: Store = (g.__libfpvBuilds ??= { jobs: new Map(), loaded: null, locks: new Map(), runChecks: new Map(), starts: new Map(), lastSweep: 0, heads: new Map() });
 
 function isJob(j: unknown): j is Job {
   const o = j as Job;
@@ -225,6 +229,34 @@ async function checkTimeouts(job: Job) {
     (job.state === "queued" && now - job.created > c.queueMs) ||
     (job.state === "building" && (now - job.updated > c.stallMs || now - job.created > c.maxBuildMs));
   if (late) await locked(job.id, async () => !terminal(job) && end(job, { state: "failed", reason: "timeout" }));
+  else await checkRun(job);
+}
+
+/**
+ * A GitHub run that ends without a word to the site (its runner image is gone,
+ * it was cancelled while queued, ...) would leave its job, and every job
+ * following it, waiting for the timeouts. So once the worker has been quiet
+ * for 2 minutes, ask GitHub (at most every minute): a run that has ended
+ * while its job hasn't died without reporting.
+ */
+async function checkRun(job: Job) {
+  if (terminal(job) || job.follows || !job.runApi?.startsWith("https://api.github.com/")) return;
+  const now = Date.now();
+  if (now - job.updated < 2 * MIN || now - (store.runChecks.get(job.id) ?? 0) < MIN) return;
+  store.runChecks.set(job.id, now);
+  let run: { status?: string; conclusion?: string | null };
+  try {
+    const res = await fetch(job.runApi, { headers: githubHeaders(), signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) return;
+    run = await res.json();
+  } catch {
+    return;
+  }
+  if (run.status !== "completed") return;
+  await locked(job.id, async () => {
+    if (!terminal(job)) await end(job, { state: "failed", reason: "build", detail: `The GitHub run ended (${run.conclusion ?? "no conclusion"}) without reporting to the site.` });
+  });
+  store.runChecks.delete(job.id);
 }
 
 /** At most every few minutes: timeouts, and finished jobs past their time are deleted. */
@@ -513,7 +545,7 @@ export async function findForPlayer(id: string, key: string | null) {
 }
 
 export function publicJob(job: Job): PublicJob {
-  const { key, follows, ...rest } = job;
+  const { key, follows, runApi, ...rest } = job;
   const expires = job.finished ? job.finished + config().keepMs : undefined;
   return { ...rest, shared: Boolean(follows) || undefined, expires, now: Date.now() };
 }
@@ -529,6 +561,15 @@ export async function openPackage(job: Job) {
 
 // --- dispatching -------------------------------------------------------------
 
+function githubHeaders() {
+  return {
+    Authorization: `Bearer ${process.env.LIBFPV_BUILDS_GITHUB_TOKEN}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "libfpv-web",
+  };
+}
+
 function serverUrl() {
   const set = process.env.LIBFPV_BUILDS_SERVER;
   if (set) return set.replace(/\/+$/, "");
@@ -542,19 +583,27 @@ async function dispatch(job: Job, game: Game) {
     if (!slug) throw new Error(`${game.id} has no GitHub repository`);
     const res = await fetch(`https://api.github.com/repos/${slug}/actions/workflows/${rb.workflow}/dispatches`, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.LIBFPV_BUILDS_GITHUB_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "libfpv-web",
-      },
+      headers: githubHeaders(),
       body: JSON.stringify({
         ref: process.env.LIBFPV_BUILDS_GITHUB_REF || rb.ref,
         inputs: { job: job.id, platform: job.platform, server: serverUrl() },
+        return_run_details: true,
       }),
       signal: AbortSignal.timeout(20_000),
     });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    // 200 with the run's addresses (204 without, from an older GitHub)
+    const run = (await res.json().catch(() => null)) as { run_url?: unknown; html_url?: unknown } | null;
+    const api = cleanUrl(run?.run_url);
+    const html = cleanUrl(run?.html_url);
+    if (api || html) {
+      await locked(job.id, async () => {
+        if (terminal(job)) return;
+        if (api?.startsWith("https://api.github.com/")) job.runApi = api;
+        job.runUrl ??= html;
+        await save(job);
+      });
+    }
     return;
   }
 
