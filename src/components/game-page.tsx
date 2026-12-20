@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Download, Gamepad2, Globe, Keyboard, ListChecks, Youtube } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Download, Gamepad2, Globe, Hammer, Keyboard, ListChecks, Youtube } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { links } from "@/config";
@@ -64,6 +64,13 @@ function Hero({ game, release }: { game: Game; release: Release | null }) {
                     {t("downloadButton")}
                   </a>
                 </Button>
+              ) : game.romBuild ? (
+                <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
+                  <Link href={`/games/${game.id}/build`}>
+                    <Hammer />
+                    {t("buildButton")}
+                  </Link>
+                </Button>
               ) : (
                 game.webBuild && (
                   <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
@@ -74,7 +81,7 @@ function Hero({ game, release }: { game: Game; release: Release | null }) {
                   </Button>
                 )
               )}
-              {release && game.webBuild && (
+              {(release || game.romBuild) && game.webBuild && (
                 <Button asChild size="lg" variant="glass">
                   <a href="#play">
                     <Globe />
@@ -308,6 +315,36 @@ function DownloadCard({ game, release }: { game: Game; release: Release | null }
         </div>
         <h3 className="mt-5 text-2xl font-extrabold tracking-tight">{t.rich("pendingTitle", tags)}</h3>
         <p className="mt-3 leading-7 text-muted-foreground">{t.rich("pendingBody", tags)}</p>
+      </div>
+    );
+  }
+
+  if (!release && game.romBuild) {
+    return (
+      <div className="relative h-full overflow-hidden rounded-[2rem] border bg-card p-8 shadow-xl sm:p-10">
+        <div className="glow-blob -right-20 -top-20 h-72 w-72 opacity-70" />
+        <div className="flex size-12 items-center justify-center rounded-2xl bg-bf text-bf-foreground">
+          <Hammer className="size-6" />
+        </div>
+        <h3 className="mt-5 text-2xl font-extrabold tracking-tight">{t.rich("romTitle", tags)}</h3>
+        <p className="mt-3 leading-7 text-muted-foreground">{t.rich("romBody", { ...tags, game: game.short })}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <Link href={`/games/${game.id}/build`}>
+              <Hammer />
+              {t("romButton")}
+              <ArrowRight />
+            </Link>
+          </Button>
+          {game.webBuild && (
+            <Button asChild size="lg" variant="outline">
+              <a href="#play">
+                <Globe />
+                {t("playBrowser")}
+              </a>
+            </Button>
+          )}
+        </div>
       </div>
     );
   }

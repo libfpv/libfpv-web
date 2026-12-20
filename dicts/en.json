@@ -83,6 +83,7 @@
     "breadcrumb": "Breadcrumb",
     "allGames": "Games",
     "downloadButton": "Download",
+    "buildButton": "Build it from your ROM",
     "download": {
       "eyebrow": "Download",
       "title": "Get libfpv for {game}.",
@@ -108,6 +109,9 @@
       "sourceBody": "No game files can be distributed, so on PC you build it yourself from your own copy of the game. Or skip all that and fly the web build, right on this page.",
       "playBrowser": "Play in the browser",
       "buildSource": "How to build it",
+      "romTitle": "Bring your ROM, get the game",
+      "romBody": "No game files can be handed out, so libfpv.com builds {game} for you from your own ROM: for Windows, macOS, Linux or a hacked PS Vita, in a few minutes. Or just fly the web build, right on this page.",
+      "romButton": "Build from your ROM",
       "runtime": {
         "name": "libfpv runtime",
         "badge": "Install first",
@@ -187,6 +191,124 @@
     "englishOnly": "",
     "noBuild": "No build has been published yet. Check back soon."
   },
+  "romBuild": {
+    "metaTitle": "Build {game} with a drone from your ROM",
+    "metaDescription": "Bring your own {game} ROM and get the game with libfpv’s FPV drone, built for Windows, macOS, Linux or the PS Vita.",
+    "eyebrow": "Build from your ROM",
+    "title": "{game} with a drone, built for you",
+    "lead": "Nobody may hand out the game itself, so you bring the ROM of your own cartridge (<b>{rom}</b>) and libfpv.com builds the game around it, drone included, for your system. It takes a few minutes.",
+    "back": "Back to {game}",
+    "offline": "Building is offline right now. Please come back a bit later.",
+    "steps": {
+      "rom": "Your ROM",
+      "platform": "Your system",
+      "build": "Build it"
+    },
+    "drop": {
+      "title": "Drop your ROM here",
+      "or": "or click to choose the file",
+      "checking": "Checking the ROM…",
+      "formats": "<b>{name}</b>, as a .z64, .n64 or .v64 file: the byte order doesn’t matter. If it’s in an archive, unzip it first. It is checked right here in your browser, before anything is uploaded."
+    },
+    "rom": {
+      "ok": "{name}: that’s the one",
+      "jp": "That’s the Japanese version: only <b>{name}</b> works.",
+      "eu": "That’s the European version: only <b>{name}</b> works.",
+      "sh": "That’s the Shindou edition: only <b>{name}</b> works.",
+      "archive": "That’s an archive: unzip it and choose the ROM inside.",
+      "notRom": "That isn’t an N64 ROM.",
+      "size": "That isn’t a Super Mario 64 ROM: it should be 8 MB.",
+      "unknown": "That isn’t the original <b>{name}</b>: it may be a hack, a translation or a bad dump."
+    },
+    "platforms": {
+      "windows": {
+        "name": "Windows",
+        "note": "Windows 10 or 11, 64-bit"
+      },
+      "macos": {
+        "name": "macOS",
+        "note": "Apple Silicon, macOS 14 or newer"
+      },
+      "linux": {
+        "name": "Linux",
+        "note": "x86-64, with SDL2 installed"
+      },
+      "vita": {
+        "name": "PS Vita",
+        "note": "With HENkaku or Ensō, installs as a VPK"
+      }
+    },
+    "privacy": "If this build was already made from an identical ROM, you get it right away and your ROM isn’t kept at all. Otherwise it goes to the build machine (GitHub Actions) only to build it, and is deleted as soon as the build ends; the build log is public but shows nothing of the ROM. What you get contains the game’s assets: it’s yours, please don’t share it.",
+    "submit": "Build it",
+    "uploading": "Uploading your ROM… {percent}%",
+    "needRom": "Choose your ROM first.",
+    "needPlatform": "Pick your system.",
+    "errors": {
+      "rate": "You’ve started several builds in the last hour: please wait a little before the next one.",
+      "busy": "Every build machine is busy: try again in a few minutes.",
+      "dispatch": "The build couldn’t start. Please try again later.",
+      "offline": "Building is offline right now. Please come back a bit later.",
+      "bad": "Something in the request was wrong: reload the page and try again.",
+      "network": "libfpv.com couldn’t be reached: check your connection and try again.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "recent": "Your builds from the last 24 hours",
+    "status": {
+      "loading": "Loading your build…",
+      "cached": "Ready right away: this build was already made from the same ROM as yours, byte for byte, so it’s exactly what building yours would give. Your ROM wasn’t kept.",
+      "shared": "Someone asked for this same build a moment before you: yours comes from it, so it’s ready sooner.",
+      "queued": "Waiting for a build machine",
+      "building": "Building…",
+      "done": "Your build is ready",
+      "failed": "The build failed",
+      "missing": "This build is gone",
+      "missingBody": "It doesn’t exist, or it’s more than a day old: builds are kept for 24 hours. A new one only takes your ROM again.",
+      "new": "Start a new build",
+      "typical": "This usually takes 5 to 15 minutes. You can close this page: come back with the same link (copy it below) to download your build.",
+      "copy": "Copy the link",
+      "copied": "Copied",
+      "log": "Build log",
+      "download": "Download for {platform}",
+      "expires": "Available until {date}.",
+      "again": "Try again",
+      "another": "Build for another system",
+      "failedBody": "The build machine ran into a problem. It isn’t your ROM: that was checked. Try again, and if it fails again, please open an issue on GitHub with a link to the build log.",
+      "timeout": "The build machine didn’t answer in time. Please try again.",
+      "steps": {
+        "start": "Starting a build machine",
+        "rom": "Receiving your ROM",
+        "libfpv": "Building libfpv",
+        "game": "Building the game",
+        "package": "Packaging it",
+        "upload": "Sending it back here"
+      }
+    },
+    "install": {
+      "title": "Install and fly",
+      "windows": [
+        "Unzip <code>sm64ex-fpv-windows.zip</code> anywhere, for example in your Documents.",
+        "Open <b>sm64ex-fpv.exe</b>. The build isn’t signed, so Windows SmartScreen may stop it: click <b>More info</b>, then <b>Run anyway</b>.",
+        "Load a save, wait for Mario and press <b>F7</b> to launch the drone. <b>F8</b> opens its settings: radio, rates, camera. All the rest: <docs>the drone mode</docs>."
+      ],
+      "macos": [
+        "Unzip <code>sm64ex-fpv-macos.zip</code> and move <b>SM64EX FPV</b> to Applications.",
+        "The app isn’t notarised: the first time, right-click it, choose <b>Open</b>, then <b>Open</b> again. (Or run <code>xattr -dr com.apple.quarantine \"/Applications/SM64EX FPV.app\"</code>.)",
+        "Load a save, wait for Mario and press <b>F7</b> to launch the drone. <b>F8</b> opens its settings: radio, rates, camera. All the rest: <docs>the drone mode</docs>."
+      ],
+      "linux": [
+        "Extract it: <code>tar xzf sm64ex-fpv-linux.tar.gz</code>.",
+        "It uses your system’s SDL2: on Debian or Ubuntu, <code>sudo apt install libsdl2-2.0-0</code>.",
+        "Run <code>./sm64ex-fpv/sm64ex-fpv</code>, load a save, wait for Mario and press <b>F7</b> to launch the drone. <b>F8</b> opens its settings. All the rest: <docs>the drone mode</docs>."
+      ],
+      "vita": [
+        "Your Vita needs HENkaku or Ensō, and VitaShell: <hacks>vita.hacks.guide</hacks> shows how.",
+        "Copy <code>sm64ex-fpv.vpk</code> to the Vita (VitaShell’s USB or FTP mode) and install it from VitaShell.",
+        "Once, as for every vitaGL game, extract the shader compiler: <shacc>libshacccg.suprx</shacc>. Without it, the game says so and quits.",
+        "Start <b>SM64 FPV</b>. Select launches the drone, and two fingers on the screen open its settings. All the rest: <docs>the drone mode</docs>.",
+        "Already fly libfpv on a PC? Copy its libfpv folder (<code>%APPDATA%\\libfpv</code> on Windows, <code>~/Library/Application Support/libfpv</code> on macOS, <code>~/.config/libfpv</code> on Linux) to <code>ux0:data/libfpv</code> on the Vita, with the PC game closed: your quads’ Betaflight setups, radio and drone settings come along. It works both ways, with any libfpv game."
+      ]
+    }
+  },
   "gameData": {
     "sm64": {
       "subtitle": "Mario has a drone now",
@@ -200,8 +322,8 @@
       "steps": ["load a save", "wait for Mario", "launch the drone"],
       "requirements": [
         "For the web build: nothing but a browser",
-        "On PC: your own Super Mario 64 ROM, to build the game from source with libfpv",
-        "Windows, Linux or macOS (with a Mac app bundle)"
+        "For everything else: your own Super Mario 64 ROM (USA), which libfpv.com builds the game from",
+        "Windows 10 or 11, macOS 14+ on Apple Silicon, Linux, or a PS Vita with HENkaku or Ensō"
       ]
     },
     "gtaiv": {
