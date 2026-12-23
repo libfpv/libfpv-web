@@ -427,7 +427,8 @@ export default function Hero({ stars }: { stars: number | null }) {
                 key={g.id}
                 role="tab"
                 aria-selected={active}
-                onClick={() => !active && switchTo(i)}
+                // the game already playing: go down to its card (games.tsx)
+                onClick={() => (active ? document.getElementById(`game-${g.id}`)?.scrollIntoView() : switchTo(i))}
                 className={cn(
                   "rounded-full border px-3 py-1 font-osd text-base uppercase tracking-wider transition",
                   active ? "border-white/75 bg-white/75 text-black" : "border-white/25 bg-black/30 text-white/70 hover:border-white/60 hover:text-white",
