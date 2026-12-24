@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- small stills and YouTube thumbnails, shown as is */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -48,9 +48,126 @@ function Full({ item, label }: { item: GalleryItem; label: string }) {
   );
 }
 
+const navButton =
+  "absolute bottom-4 flex size-12 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2";
+
+/**
+ * One item, as large as the screen allows, in a modal. A native <dialog>, as
+ * the top layer is the only place safe from <Reveal>: its transform would
+ * otherwise make `fixed` mean "inside the gallery", not "on the screen". It
+ * also brings Escape, Android's back gesture, and keeping and restoring focus.
+ *
+ * The dialog itself is the whole screen, so a click that lands on it, and not
+ * on something in it, is a click on the margins. The arrows are at the bottom,
+ * near the thumbs, on a phone, and in the side margins on anything wider.
+ */
+function Viewer({
+  item,
+  label,
+  title,
+  name,
+  onStep,
+  onClose,
+}: {
+  item: GalleryItem;
+  label: string;
+  title: string;
+  name: string;
+  /** Not given if there is nothing to step to. */
+  onStep?: (d: number) => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("gallery");
+  const ref = useRef<HTMLDialogElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  // Closing goes through the dialog (then onClose), for it to restore the focus.
+  const close = () => ref.current?.close();
+
+  useEffect(() => {
+    if (!ref.current?.open) ref.current?.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") onStep?.(1);
+      else if (e.key === "ArrowLeft") onStep?.(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onStep]);
+
+  // One finger, and not zoomed in: otherwise it's a pinch, or panning the zoomed image.
+  const onTouchStart = (e: TouchEvent) => {
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+    touch.current = e.touches.length === 1 && !zoomed ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) onStep?.(dx < 0 ? 1 : -1);
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={name}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => (touch.current = null)}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none touch-pinch-zoom items-center justify-center overflow-hidden bg-black/80 px-3 pb-20 pt-3 text-white outline-none backdrop-blur-md animate-in fade-in-0 backdrop:bg-transparent open:flex sm:px-20 sm:py-6"
+    >
+      {/* As wide as fits, unless that is too tall: --rest is the height that isn't the item's (paddings, title bar). */}
+      <div
+        className={cn(
+          "overflow-hidden rounded-xl bg-zinc-950 shadow-2xl ring-1 ring-white/15 [--rest:8.75rem] sm:rounded-2xl sm:[--rest:6rem]",
+          item.kind === "youtube"
+            ? "w-[min(100%,calc((100dvh-var(--rest))*16/9))]"
+            : "w-[min(100%,calc((100dvh-var(--rest))*4/3))]",
+        )}
+      >
+        <div className="flex h-12 items-center justify-between gap-3 pl-4 pr-0.5">
+          <span className="osd-text truncate text-xl">{title}</span>
+          <button
+            type="button"
+            onClick={close}
+            aria-label={t("close")}
+            className="flex size-11 shrink-0 items-center justify-center rounded-full transition hover:bg-white/15"
+          >
+            <X className="size-6" />
+          </button>
+        </div>
+        <div className={cn("w-full bg-black", item.kind === "youtube" ? "aspect-video" : "aspect-[4/3]")}>
+          <Full key={label} item={item} label={label} />
+        </div>
+      </div>
+      {onStep && (
+        <>
+          <button type="button" onClick={() => onStep(-1)} aria-label={t("prev")} className={cn(navButton, "left-4")}>
+            <ChevronLeft className="size-6" />
+          </button>
+          <button type="button" onClick={() => onStep(1)} aria-label={t("next")} className={cn(navButton, "right-4")}>
+            <ChevronRight className="size-6" />
+          </button>
+        </>
+      )}
+    </dialog>
+  );
+}
+
 /**
  * The game's clip, video and stills in a grid; any of them opens full size,
- * with arrow keys and Escape. The clip leads, larger than the rest. The clip
+ * in a Viewer. The clip leads, larger than the rest. The clip
  * and stills are 4:3 (MEDIA_ASPECT in data/games.ts); YouTube stays 16:9.
  */
 export default function Gallery({ items, game }: { items: GalleryItem[]; game: string }) {
@@ -69,22 +186,6 @@ export default function Gallery({ items, game }: { items: GalleryItem[]; game: s
     (d: number) => setOpen((o) => (o === null ? o : (o + d + items.length) % items.length)),
     [items.length],
   );
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-      else if (e.key === "ArrowRight") step(1);
-      else if (e.key === "ArrowLeft") step(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [open, step]);
 
   return (
     <div>
@@ -107,7 +208,7 @@ export default function Gallery({ items, game }: { items: GalleryItem[]; game: s
             <span aria-hidden className="scanlines pointer-events-none absolute inset-0 opacity-25" />
             <span aria-hidden className="vignette pointer-events-none absolute inset-0 opacity-40" />
             {item.kind !== "youtube" && (
-              <span className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
+              <span className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
                 <Expand className="size-4" />
               </span>
             )}
@@ -119,64 +220,14 @@ export default function Gallery({ items, game }: { items: GalleryItem[]; game: s
       </div>
 
       {open !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("dialog", { game })}
-          className="fixed inset-0 z-50 flex flex-col bg-black/95 text-white backdrop-blur-sm animate-in fade-in-0"
-          onClick={() => setOpen(null)}
-        >
-          <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-            <span className="osd-text text-xl">
-              {game} · {open + 1}/{items.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setOpen(null)}
-              aria-label={t("close")}
-              className="flex size-10 items-center justify-center rounded-full transition hover:bg-white/10"
-            >
-              <X className="size-5" />
-            </button>
-          </div>
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-6 sm:px-20">
-            <div
-              className={cn(
-                "max-h-full w-full max-w-5xl overflow-hidden rounded-xl bg-black",
-                items[open].kind === "youtube" ? "aspect-video" : "aspect-[4/3]",
-              )}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Full key={open} item={items[open]} label={label(items[open], open)} />
-            </div>
-            {items.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    step(-1);
-                  }}
-                  aria-label={t("prev")}
-                  className="absolute left-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 sm:left-5"
-                >
-                  <ChevronLeft className="size-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    step(1);
-                  }}
-                  aria-label={t("next")}
-                  className="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 sm:right-5"
-                >
-                  <ChevronRight className="size-6" />
-                </button>
-              </>
-            )}
-          </div>
-        </div>
+        <Viewer
+          item={items[open]}
+          label={label(items[open], open)}
+          title={`${game} · ${open + 1}/${items.length}`}
+          name={t("dialog", { game })}
+          onStep={items.length > 1 ? step : undefined}
+          onClose={() => setOpen(null)}
+        />
       )}
     </div>
   );
