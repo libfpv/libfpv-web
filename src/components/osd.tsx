@@ -8,8 +8,11 @@ import { cn } from "@/lib/utils";
 export const SYM = {
   RSSI: "\x01",
   VOLT: "\x06",
+  /** A small dot in the middle of the cell: the ticker's separator. */
+  DOT: "\x09",
   M: "\x0C",
   HOMEFLAG: "\x11",
+  ARROW_EAST: "\x64",
   ARROW_NORTH_WEST: "\x6A",
   SPEED: "\x70",
   LINK_QUALITY: "\x7B",
@@ -39,6 +42,33 @@ export default function Osd({ text, className }: { text: string; className?: str
           />
         );
       })}
+    </span>
+  );
+}
+
+/**
+ * The characters the OSD font draws as themselves: the uppercase letters,
+ * digits and most punctuation of ASCII. "$" and "*" are symbols there.
+ */
+const DRAWABLE = /^[A-Z0-9 !"#%&'()+,\-./:;<=>?@[\\\]^_]*$/;
+
+/**
+ * Text the OSD font may not draw (a name, a translated label): in the font
+ * when every character is in it, uppercase, else in VT323 (which falls back
+ * to JetBrains Mono for Cyrillic), outlined to look the same. `fallback`
+ * always takes the second way, so a line mixing scripts looks of a piece.
+ */
+/** Whether VT323 draws all of it: outside Latin (Cyrillic), JetBrains Mono stands in, its capitals taller. */
+export function isLatin(text: string) {
+  return /^[\u0000-\u024F]*$/.test(text);
+}
+
+export function OsdText({ text, className, fallback }: { text: string; className?: string; fallback?: boolean }) {
+  const upper = text.toUpperCase();
+  if (!fallback && DRAWABLE.test(upper)) return <Osd text={upper} className={className} />;
+  return (
+    <span className={cn("inline-flex h-[1em] items-center whitespace-pre leading-none", className)} aria-hidden>
+      <span className={cn("osd-text leading-none tracking-[0.3em]", isLatin(text) ? "text-[0.8em]" : "text-[0.66em]")}>{text}</span>
     </span>
   );
 }

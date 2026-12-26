@@ -21,9 +21,56 @@
     "lead": "Real Betaflight firmware flying across the games you know<nbsp></nbsp>well. libfpv puts an<nbsp></nbsp>FPV drone into Mario, GTA, Portal and any other 3D game you can imagine. <b>Free and open source.</b>",
     "watch": "Watch it fly",
     "source": "Source on GitHub",
-    "support": "Support us",
+    "support": "Support",
     "feed": "Game feed",
-    "scroll": "Scroll to games"
+    "scroll": "Scroll to games",
+    "supporters": {
+      "empty": "Become the first supporter",
+      "pilot": "Pilot",
+      "you": "You?",
+      "aria": "libfpv's supporters on Patreon: {names}",
+      "ariaEmpty": "Become libfpv's first supporter on Patreon",
+      "jokes": [
+        "GTA SA: a test drone flew between a pedestrian's legs. The game's line test only knows torsos and heads.",
+        "Rule one of libfpv: never name a variable near, far or small. Windows will find out.",
+        "Betaflight's OSD once got stuck on its splash screen after 47 minutes of flight.",
+        "RDR2's drone is built from the game's own props: a tobacco tin, cigars, coin stacks and pencils.",
+        "RDR2 once played the drone's bump by throwing an invisible cigar box at the ground.",
+        "GTA SA: cops faced the drone but shot at the spot where CJ stood.",
+        "CJ's piloting pose is the one he uses to read a betting slip.",
+        "San Andreas has no RC radio for CJ to hold. The closest thing is a TV remote.",
+        "GTA SA's model 594, RCCAM, is a plant pot.",
+        "Vice City's police helicopters weigh 100,000 tonnes. The first downwash under one was 2 km/s.",
+        "Marble Marcher has planets. At first the drone fell down instead of towards them, and angle mode flipped it over.",
+        "RDR2: 1,500 rays a second filled the game's handle pool with buildings. Saint Denis lasted five minutes.",
+        "BeamNG's quaternions are mirrored. For a while, every car's collision box was too.",
+        "BeamNG's shader cache ignores the source code. No OSD fix reached the GPU until we hashed it.",
+        "MW2: the hooked Present called itself until the stack ran out.",
+        "MW2 without cheats: no respawns. You leave the wreck and launch a new drone.",
+        "Portal 2: portals keep the drone's momentum. In fast, out fast.",
+        "Portal 2: Chell's stand-in eye sat inside the ceiling, so the chamber kept vanishing around the drone.",
+        "SM64: fly through a star and Mario does the dance.",
+        "SM64 is at real scale: Mario is about 1.6 m tall.",
+        "Vice City: in the first cutscene test, 3 drones out of 3 started under the ground.",
+        "Vice City's sky broke as soon as the drone rolled past 90 degrees. The game never expected that.",
+        "GTA SA storm, off a rooftop: the drone drifted 150 m in 10 seconds. Real, and hard to fly in.",
+        "GTA SA: fly 200 m away from CJ's car and it would end up on its back.",
+        "RDR2: Arthur, frozen in mid-air, slowly loses health on his own.",
+        "RDR2's picture went jagged: the game took every move of the drone's camera for a camera cut.",
+        "BeamNG's Lua sandbox won't load a DLL, so the drone talks to the game over TCP, every frame.",
+        "libfpv runs real Betaflight at 1 kHz. Your crashes are firmware-accurate.",
+        "Every flight is recorded. Yes, that one too.",
+        "libfpv flies on a PS Vita too, with Betaflight's inner loop at 4 kHz.",
+        "Windows Defender once took GTA SA's drone mod for a virus.",
+        "GTA SA: in a perch test, a parked Moonbeam jumped 1.3 m on its own. San Andreas physics.",
+        "MW2: under a Black Hawk, the drone falls faster than free fall.",
+        "Portal 2: after the goo, the drone once respawned in a loop.",
+        "RDR2's first drone spawned on the campfire's stones and landed on its back.",
+        "GTA SA's camera matrix calls the screen's left side 'right'. The first FPV picture was mirrored.",
+        "BeamNG: libfpv's first OSD took 20 ms a frame. Now it takes 0.2 ms.",
+        "GTA SA: shots near the pilot get redirected to the drone. Nothing personal."
+      ]
+    }
   },
   "stats": {
     "openSource": "open source & free",
@@ -103,8 +150,7 @@
       "all": "All builds",
       "note": "Builds are published on the mod's GitHub, with the install guide. Every file is the full mod, libfpv included.",
       "needs": "What you need",
-      "patreon": "Patrons get the Kamikaze builds and early access to new mods, on",
-      "patreonNoKamikaze": "Patrons get early access to new mods, on",
+      "patreon": "Patrons get early access to new mods, on",
       "sourceTitle": "No installer: this mod ships as source",
       "sourceBody": "No game files can be distributed, so on PC you build it yourself from your own copy of the game. Or skip all that and fly the web build, right on this page.",
       "playBrowser": "Play in the browser",
@@ -603,10 +649,10 @@
     "coffee": "Buy me a coffee",
     "footnote": "libfpv itself stays free and open source no matter what. Support pays for development time, not for access to the simulator.",
     "perks": {
-      "kamikaze": {
-        "title": "Kamikaze builds of the mods",
-        "body": "Download the mods with the Kamikaze option on: bomb switches, impact or button detonation, explosion views.",
-        "note": "Its code is open in libfpv: compile it yourself if you like. Not designed for military use."
+      "supporters": {
+        "title": "Your name in every mod",
+        "body": "Supporters are listed in libfpv’s README and in the About tab of every libfpv mod.",
+        "note": "From the €1<nbsp></nbsp>/ month tier, under your Patreon username."
       },
       "early": {
         "title": "Early access to new FPV mods",
@@ -616,15 +662,19 @@
         "title": "The priority queue",
         "body": "Your say comes first when the next game to mod is picked."
       },
-      "supporters": {
-        "title": "Your name in every mod",
-        "body": "Recognized Supporters are listed in libfpv’s README and in the About tab of every libfpv mod.",
-        "note": "From the 3<nbsp></nbsp>€/month tier, under your Patreon username."
-      },
       "more": {
         "title": "More games, better drone",
         "body": "Your contribution helps libfpv thrive and get integrated into more video games."
       }
+    },
+    "wall": {
+      "osd": "Supporters",
+      "count": "{count, plural, =0 {No pilots yet} one {# pilot} other {# pilots}}",
+      "title": "Supporters",
+      "body": "The earliest first. Every name here flies in the About tab of every libfpv<nbsp></nbsp>mod, and goes by at the bottom of this page’s goggles.",
+      "empty": "None for now. You can become the first one!",
+      "first": "Be the first",
+      "see": "See who’s already there"
     }
   },
   "footer": {

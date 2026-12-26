@@ -11,24 +11,25 @@ import Footer from "@/components/footer";
 import { setRequestLocale } from "next-intl/server";
 
 import { getStars } from "@/lib/github";
+import { getSupporters } from "@/lib/supporters";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const stars = await getStars();
+  const [stars, supporters] = await Promise.all([getStars(), getSupporters()]);
 
   return (
     <>
       <Header stars={stars} />
       <main>
-        <Hero stars={stars} />
+        <Hero stars={stars} supporters={supporters} />
         <Stats />
         <Games />
         <Social />
         <Features />
         <OpenSource stars={stars} />
         <Modders />
-        <Support />
+        <Support supporters={supporters} />
       </main>
       <Footer />
     </>
