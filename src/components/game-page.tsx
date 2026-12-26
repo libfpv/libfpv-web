@@ -487,7 +487,7 @@ function Requirements({ game }: { game: Game }) {
       <div className="mt-8 flex gap-3 rounded-xl border bg-card/60 p-4 text-sm leading-6">
         <PatreonIcon className="mt-0.5 size-4 shrink-0 text-patreon" />
         <p className="text-muted-foreground">
-          {t.rich(game.kamikaze === false ? "patreonNoKamikaze" : "patreon", { ...tags, game: game.short })}{" "}
+          {t.rich("patreon", { ...tags, game: game.short })}{" "}
           <a href={links.patreon} target="_blank" rel="noreferrer" className="font-medium text-foreground underline-offset-4 hover:underline">
             Patreon
           </a>

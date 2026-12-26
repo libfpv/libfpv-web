@@ -103,13 +103,6 @@ export type Game = {
    * the keys of each step. Each step's text is gameData.<id>.steps[i] in dicts/*.json.
    */
   webSteps?: string[][];
-  /**
-   * false: no Kamikaze build for patrons. A prebuilt binary of this mod would
-   * contain the game's own code (sm64ex is a decompilation), and selling that
-   * isn't legal. The Kamikaze code stays open for anyone building it themselves.
-   * Also false for a game whose page shouldn't offer one.
-   */
-  kamikaze?: boolean;
   /** Who stays behind with the radio ("CJ"), named in the controls. */
   pilot: string;
   /** What players download from the game's page. None: the mod ships as source. */
@@ -157,7 +150,6 @@ export const games: Game[] = [
     channel: "R1",
     pilot: "Mario",
     first: true,
-    kamikaze: false,
     controls: [launch, back, respawn, cameras("V"), overlay],
     gallery: stills,
     webBuild: "https://sm64ex-fpv.hammerill.com",
@@ -222,7 +214,6 @@ export const games: Game[] = [
     status: "playable",
     channel: "R3",
     pilot: "Arthur",
-    kamikaze: false,
     downloads: [{ file: "rdr2-fpv.zip", platform: "Windows" }],
     controls: [launch, back, overlay, cameras("C"), respawn, moveHere],
     gallery: stills,
@@ -239,7 +230,6 @@ export const games: Game[] = [
     video: "https://www.youtube.com/watch?v=S2A94sSzhZg",
     channel: "R4",
     pilot: "your car",
-    kamikaze: false,
     downloads: [{ file: "beamng-fpv.zip", platform: "Windows" }],
     controls: [
       { keys: ["F7"], action: "launchCar" },

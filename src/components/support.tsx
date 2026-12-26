@@ -1,4 +1,4 @@
-import { BadgeCheck, Bomb, Check, Clock, ListOrdered, Sparkles, Coffee } from "lucide-react";
+import { ArrowDown, BadgeCheck, Check, Clock, ListOrdered, Sparkles, Coffee } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useTranslations } from "next-intl";
 
@@ -7,22 +7,22 @@ import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { PatreonIcon } from "@/components/icons";
+import SupportersWall from "@/components/supporters-wall";
 import { tags } from "@/lib/rich";
 
-// The perks, as listed in libfpv's overlay Kamikaze tab (LIBFPV_KAMIKAZE_PROMOTE).
-// The Kamikaze perk is a prebuilt LIBFPV_KAMIKAZE=ON build, not locked code: anyone can compile it.
-// The supporters perk: libfpv's tools/patreon-supporters.py lists the patrons on the 3 EUR tier and up
-// in its README and the overlay's About tab. An odd count, so the last perk spans both columns.
+// The supporters perk: libfpv's tools/patreon-supporters.py lists the patrons
+// in its README and the overlay's About tab; SupportersWall shows that list here.
+// Set wide on the last perk when the count is odd, so it spans both columns.
 // Text: support.perks.<id> in dicts/<locale>.json.
-const perks = [
-  { id: "kamikaze", icon: Bomb, note: true },
+const perks: { id: string; icon: typeof Clock; note?: boolean; wide?: boolean }[] = [
+  { id: "supporters", icon: BadgeCheck, note: true },
   { id: "early", icon: Clock },
   { id: "queue", icon: ListOrdered },
-  { id: "supporters", icon: BadgeCheck, note: true },
-  { id: "more", icon: Sparkles, wide: true },
+  { id: "more", icon: Sparkles },
 ];
 
-export default function Support() {
+/** `supporters` is null when libfpv's README couldn't be read: no list is shown then. */
+export default function Support({ supporters }: { supporters: string[] | null }) {
   const t = useTranslations("support");
   const checks = t.raw("checks") as string[];
 
@@ -64,6 +64,15 @@ export default function Support() {
                       <div className="font-semibold leading-6">{t.rich(`perks.${p.id}.title`, tags)}</div>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">{t.rich(`perks.${p.id}.body`, tags)}</p>
                       {p.note && <p className="mt-1 text-xs italic text-muted-foreground/80">{t.rich(`perks.${p.id}.note`, tags)}</p>}
+                      {p.id === "supporters" && supporters && (
+                        <a
+                          href="#supporters"
+                          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-patreon transition hover:gap-1.5"
+                        >
+                          {t("wall.see")}
+                          <ArrowDown className="size-3.5" />
+                        </a>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -125,6 +134,8 @@ export default function Support() {
             </div>
           </Reveal>
         </div>
+
+        {supporters && <SupportersWall names={supporters} />}
 
         <Reveal className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted-foreground">
           {t.rich("footnote", tags)}

@@ -21,9 +21,56 @@
     "lead": "Le vrai logiciel Betaflight en vol dans les jeux que vous connaissez par<nbsp></nbsp>cœur. libfpv met un<nbsp></nbsp>drone FPV dans Mario, GTA, Portal et n’importe quel autre jeu 3D que vous pouvez imaginer. <b>Libre et gratuit.</b>",
     "watch": "Le voir voler",
     "source": "Code source sur GitHub",
-    "support": "Nous soutenir",
+    "support": "Soutenir",
     "feed": "Flux du jeu",
-    "scroll": "Aller aux jeux"
+    "scroll": "Aller aux jeux",
+    "supporters": {
+      "empty": "Devenez le premier soutien",
+      "pilot": "Pilote",
+      "you": "Vous ?",
+      "aria": "Les soutiens de libfpv sur Patreon : {names}",
+      "ariaEmpty": "Devenez le premier soutien de libfpv sur Patreon",
+      "jokes": [
+        "GTA SA : un drone de test est passé entre les jambes d’un passant. Le jeu ne teste que le torse et la tête.",
+        "Règle n° 1 de libfpv : ne jamais appeler une variable near, far ou small. Windows le saura.",
+        "L’OSD de Betaflight restait parfois bloqué sur son écran d’accueil après 47 minutes de vol.",
+        "Le drone de RDR2 est fait d’objets du jeu : une boîte à tabac, des cigares, des piles de pièces et des crayons.",
+        "RDR2 jouait autrefois le choc du drone en jetant par terre une boîte à cigares invisible.",
+        "GTA SA : les flics regardaient le drone mais tiraient là où CJ se tenait.",
+        "CJ pilote dans la pose où il lit un ticket de pari.",
+        "San Andreas n’a pas de radiocommande pour CJ. Le plus proche, c’est une télécommande de télé.",
+        "Le modèle 594 de GTA SA, RCCAM, est un pot de fleurs.",
+        "Les hélicos de police de Vice City pèsent 100 000 tonnes. Le premier souffle sous l’un d’eux : 2 km/s.",
+        "Marble Marcher a des planètes. Au début, le drone tombait vers le bas au lieu d’aller vers elles, et le mode angle le retournait.",
+        "RDR2 : 1 500 rayons par seconde ont rempli de bâtiments le pool de handles du jeu. Saint Denis a tenu cinq minutes.",
+        "Les quaternions de BeamNG sont inversés. Pendant un temps, les boîtes de collision des voitures l’étaient aussi.",
+        "Le cache de shaders de BeamNG ignore le code source. Aucune correction de l’OSD n’atteignait le GPU avant qu’on ajoute un hash.",
+        "MW2 : le Present détourné s’appelait lui-même jusqu’à épuiser la pile.",
+        "MW2 sans triche : pas de respawn. On laisse l’épave et on lance un nouveau drone.",
+        "Portal 2 : les portails gardent l’élan du drone. Ça rentre vite, ça ressort vite.",
+        "Portal 2 : l’œil de la doublure de Chell était dans le plafond, alors la salle disparaissait autour du drone.",
+        "SM64 : traversez une étoile et Mario fait sa danse.",
+        "SM64 est à l’échelle réelle : Mario mesure environ 1,6 m.",
+        "Vice City : au premier test en cinématique, 3 drones sur 3 ont démarré sous le sol.",
+        "Le ciel de Vice City cassait dès que le drone dépassait 90 degrés de roulis. Le jeu ne s’y attendait pas.",
+        "Tempête dans GTA SA : depuis un toit, le drone a dérivé de 150 m en 10 secondes. Réaliste, et dur à piloter.",
+        "GTA SA : volez à 200 m de la voiture de CJ et elle finissait sur le toit.",
+        "RDR2 : Arthur, figé en l’air, perd de la santé tout seul.",
+        "L’image de RDR2 crénelait : le jeu prenait chaque mouvement de la caméra du drone pour un changement de plan.",
+        "Le bac à sable Lua de BeamNG refuse les DLL, alors le drone parle au jeu en TCP, à chaque image.",
+        "libfpv fait tourner le vrai Betaflight à 1 kHz. Vos crashs sont fidèles au firmware.",
+        "Chaque vol est enregistré. Oui, celui-là aussi.",
+        "libfpv vole aussi sur PS Vita, avec la boucle interne de Betaflight à 4 kHz.",
+        "Windows Defender a un jour pris le mod drone de GTA SA pour un virus.",
+        "GTA SA : pendant un test d’atterrissage, une Moonbeam garée a sauté de 1,3 m toute seule. La physique de San Andreas.",
+        "MW2 : sous un Black Hawk, le drone tombe plus vite qu’en chute libre.",
+        "Portal 2 : après le liquide toxique, le drone a un jour respawné en boucle.",
+        "Le premier drone de RDR2 est apparu sur les pierres du feu de camp et s’est posé sur le dos.",
+        "La matrice de caméra de GTA SA appelle « droite » le côté gauche de l’écran. La première image FPV était en miroir.",
+        "BeamNG : le premier OSD de libfpv prenait 20 ms par image. Maintenant, 0,2 ms.",
+        "GTA SA : les tirs près du pilote sont redirigés sur le drone. Rien de personnel."
+      ]
+    }
   },
   "stats": {
     "openSource": "libre et gratuit",
@@ -103,8 +150,7 @@
       "all": "Toutes les versions",
       "note": "Les versions sont publiées sur le GitHub du mod, avec le guide d’installation. Chaque fichier contient le mod complet, libfpv compris.",
       "needs": "Ce qu’il vous faut",
-      "patreon": "Les mécènes ont les versions Kamikaze et l’accès anticipé aux nouveaux mods, sur",
-      "patreonNoKamikaze": "Les mécènes ont l’accès anticipé aux nouveaux mods, sur",
+      "patreon": "Les mécènes ont l’accès anticipé aux nouveaux mods, sur",
       "sourceTitle": "Pas d’installeur<nbsp></nbsp>: ce mod est distribué en code source",
       "sourceBody": "Aucun fichier du jeu ne peut être distribué, donc sur PC vous le compilez vous-même à partir de votre propre copie du jeu. Ou oubliez tout ça et volez dans la version web, ici même.",
       "playBrowser": "Jouer dans le navigateur",
@@ -603,10 +649,10 @@
     "coffee": "Offrez-moi un café",
     "footnote": "libfpv lui-même reste libre et gratuit quoi qu’il arrive. Le soutien paie le temps de développement, pas l’accès au simulateur.",
     "perks": {
-      "kamikaze": {
-        "title": "Les builds Kamikaze des mods",
-        "body": "Les mods avec l’option Kamikaze activée<nbsp></nbsp>: interrupteurs de bombe, détonation à l’impact ou sur un bouton, vues de l’explosion.",
-        "note": "Son code est ouvert dans libfpv<nbsp></nbsp>: compilez-le vous-même si vous voulez. Non conçu pour un usage militaire."
+      "supporters": {
+        "title": "Votre nom dans chaque mod",
+        "body": "Les soutiens sont listés dans le README de libfpv et dans l’onglet À propos de chaque mod libfpv.",
+        "note": "À partir du palier à 1 €<nbsp></nbsp>/ mois, sous votre nom d’utilisateur Patreon."
       },
       "early": {
         "title": "Accès anticipé aux nouveaux mods FPV",
@@ -616,15 +662,19 @@
         "title": "La file prioritaire",
         "body": "Votre avis compte en premier quand on choisit le prochain jeu à modder."
       },
-      "supporters": {
-        "title": "Votre nom dans chaque mod",
-        "body": "Les Recognized Supporters sont listés dans le README de libfpv et dans l’onglet À propos de chaque mod libfpv.",
-        "note": "À partir du palier à 3<nbsp></nbsp>€/mois, sous votre nom d’utilisateur Patreon."
-      },
       "more": {
         "title": "Plus de jeux, un meilleur drone",
         "body": "Votre contribution aide libfpv à prospérer et à être intégré dans plus de jeux vidéo."
       }
+    },
+    "wall": {
+      "osd": "Soutiens",
+      "count": "{count, plural, =0 {Aucun pilote} one {# pilote} other {# pilotes}}",
+      "title": "Supporters",
+      "body": "Les plus anciens d’abord. Chaque nom ici vole dans l’onglet À propos de chaque mod libfpv, et défile en bas des lunettes de cette<nbsp></nbsp>page.",
+      "empty": "Personne pour l’instant. Vous pouvez être le premier<nbsp></nbsp>!",
+      "first": "Soyez le premier",
+      "see": "Voir qui y est déjà"
     }
   },
   "footer": {
