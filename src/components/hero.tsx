@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { GithubIcon, PatreonIcon } from "@/components/icons";
 import StarCount from "@/components/star-count";
 import Osd, { SYM } from "@/components/osd";
-import { SupporterPilot, SupportersTicker } from "@/components/supporters-ticker";
+import { SupportersTicker } from "@/components/supporters-ticker";
 import { tags } from "@/lib/rich";
 
 const CYCLE_MS = 12000;
@@ -257,8 +257,6 @@ export default function Hero({ stars, supporters }: { stars: number | null; supp
   const [idx, setIdx] = useState(0);
   const [staticBurst, setStaticBurst] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  // channel hops so far: on phones, each hop passes the pilot name to the next supporter
-  const [hops, setHops] = useState(0);
   const wide = useWide();
   const calm = useCalmGoggles();
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -272,7 +270,6 @@ export default function Hero({ stars, supporters }: { stars: number | null; supp
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       setIdx((prev) => (next === "next" ? (prev + 1) % games.length : next));
-      setHops((h) => h + 1);
       setTimeout(() => setStaticBurst(false), 90);
     }, STATIC_MS);
   }, []);
@@ -298,7 +295,7 @@ export default function Hero({ stars, supporters }: { stars: number | null; supp
   const volts = Math.max(13.8, 16.6 - seconds * 0.004).toFixed(1);
   const speed = 38 + Math.round(Math.sin(seconds / 2) * 14 + 14);
   const alt = 12 + Math.round(Math.cos(seconds / 3) * 6 + 6);
-  // the supporters' crawl along the bottom (md and up) lifts the bottom OSD
+  // the supporters' crawl along the bottom lifts the bottom OSD
   const ticker = supporters !== null;
 
   return (
@@ -346,15 +343,11 @@ export default function Hero({ stars, supporters }: { stars: number | null; supp
           <Osd text={`${SYM.LINK_QUALITY}2:99`} />
           <Osd text={`${SYM.RSSI}98`} className="hidden sm:inline-flex" />
         </div>
-        {/* above the hero's text (positioned, later in the page), whose top padding covers
-            this spot and would take the pilot's taps; the rest of it lets them through */}
-        <div className="absolute left-1/2 top-20 z-10 flex -translate-x-1/2 flex-col items-center gap-1">
+        <div className="absolute left-1/2 top-20 flex -translate-x-1/2 flex-col items-center gap-1">
           <div className="flex items-center gap-[0.3em]">
             <span className="inline-block size-[0.5em] animate-blink rounded-full bg-red-500" />
             <Osd text={`REC ${SYM.FLY_M}${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`} />
           </div>
-          {/* phones: the supporters one at a time, as the pilot (wider screens have the crawl) */}
-          {supporters && <SupporterPilot names={supporters} hop={hops} className="whitespace-nowrap md:hidden" />}
         </div>
         <div className="absolute right-4 top-20 flex flex-col items-end gap-1 sm:right-8 lg:right-12">
           <Osd text={`${Number(volts) > 15 ? SYM.BATT_FULL : SYM.BATT_5}${volts}${SYM.VOLT}`} />
@@ -370,14 +363,14 @@ export default function Hero({ stars, supporters }: { stars: number | null; supp
           className="absolute right-4 top-1/2 hidden -translate-y-1/2 sm:right-8 md:inline-flex lg:right-12"
         />
 
-        <div className={cn("absolute bottom-6 left-4 flex flex-col gap-1 sm:left-8 lg:left-12", ticker && "md:bottom-[47px] xl:bottom-[64px]")}>
+        <div className={cn("absolute bottom-6 left-4 flex flex-col gap-1 sm:left-8 lg:left-12", ticker && "bottom-[47px] xl:bottom-[64px]")}>
           <Osd text="ACRO" />
           <Osd text="BF 2025.12" className="hidden sm:inline-flex" />
         </div>
         <div
           className={cn(
             "absolute bottom-6 right-4 flex flex-col items-end gap-1 sm:right-8 lg:right-12",
-            ticker && "md:bottom-[47px] xl:bottom-[64px]",
+            ticker && "bottom-[47px] xl:bottom-[64px]",
           )}
         >
           <Osd text={`${SYM.ARROW_NORTH_WEST}${SYM.HOMEFLAG}128${SYM.M}`} />

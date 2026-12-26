@@ -12,27 +12,18 @@ const CELLS_PER_SECOND = 4;
 const MIN_CELLS = 200;
 /** With jokes in it, the run is longer, so one comes back only every few minutes (at 4 cells a second). */
 const MIN_CELLS_JOKES = 600;
-/** The chance that a slot of the run is a joke (never two in a row, never the first). */
+/** The chance that a joke follows a supporter slot (a name, or the call to become the first supporter). */
 const JOKE_CHANCE = 0.3;
+/** The most supporter slots in a row: after this many, a joke follows for sure. */
+const MAX_GAP = 3;
 /**
- * How much longer than the room on screen the opening joke may be: its end
- * is then cut off at first and comes in as the crawl moves.
+ * Where an opening joke too long for the screen starts as the page loads, as
+ * a share of the crawl's width: far enough right that its beginning stays on
+ * screen a while to be read, and its end comes in as the crawl moves. Phones
+ * get the right half; wider screens, which fit far more text, the right two
+ * thirds.
  */
-const LEAD_OVERFLOW = 1.15;
-
-/**
- * The longest opening joke for this window as the page loads: the room
- * between the crawl's fades (2.5% and 94% of the screen's width), a cell
- * clear of each, minus its " · ", times LEAD_OVERFLOW. Cells are 12 px,
- * 18 px from xl (1280 px) up.
- */
-function fittingCells() {
-  const width = window.innerWidth;
-  const cell = width >= 1280 ? 18 : 12;
-  return Math.floor(((width * 0.915) / cell - 5) * LEAD_OVERFLOW);
-}
-/** A pilot name longer than this many cells is cut, so it stays on a phone's screen. */
-const PILOT_CELLS = 16;
+const leadStart = (width: number) => (width < 768 ? 0.5 : 1 / 3);
 
 type Item = { text: string; joke?: boolean; lead?: boolean };
 
@@ -48,21 +39,21 @@ function rng(seed: number) {
   };
 }
 
-/** The jokes' seed and the room for the opening one: one per page load, the same for every render after it. */
-let pageSeed: { seed: number; leadCells: number } | null = null;
-const browserSeed = () => (pageSeed ??= { seed: Math.floor(Math.random() * 2 ** 32), leadCells: fittingCells() });
+/** The jokes' seed: one per page load, the same for every render after it. */
+let pageSeed: { seed: number } | null = null;
+const browserSeed = () => (pageSeed ??= { seed: Math.floor(Math.random() * 2 ** 32) });
 const noSubscribe = () => () => {};
 
 /**
  * One run of the crawl: the supporters' names (or the call to become the
  * first one), repeated to fill the screen. With a seed, libfpv anecdotes
- * from the integrations' logs turn up now and then: between the names, or
- * in place of a call to become the first supporter. The run opens with a
- * short one (`lead`), which is on screen from its first letter as the page
- * loads. No seed (the server's render and the first one in the browser): no
+ * from the integrations' logs turn up between them, with 1 to MAX_GAP
+ * names (or calls to become the first supporter) between two jokes. The run
+ * opens with a joke (`lead`), which is on screen from its first letter as
+ * the page loads. No seed (the server's render and the first one in the browser): no
  * jokes.
  */
-function buildRun(names: string[], empty: string, jokes: string[], page: { seed: number; leadCells: number } | null) {
+function buildRun(names: string[], empty: string, jokes: string[], page: { seed: number } | null) {
   const random = page === null ? null : rng(page.seed);
   // a shuffled deck, so no joke repeats within a run
   const deck = [...jokes];
@@ -80,36 +71,36 @@ function buildRun(names: string[], empty: string, jokes: string[], page: { seed:
     cells += item.text.length + 3; // the text and " · "
   };
   if (random && deck.length) {
-    // the opening joke: one that fits whole on this screen, else the shortest
-    const fits = deck.filter((j) => j.length <= page!.leadCells);
-    const lead = fits.length
-      ? fits[Math.floor(random() * fits.length)]
-      : deck.reduce((a, b) => (b.length < a.length ? b : a));
-    deck.splice(deck.indexOf(lead), 1);
+    // the opening joke: any of them (the deck is shuffled)
+    const lead = deck.pop()!;
     push({ text: lead, joke: true, lead: true });
   }
-  const joke = () => random !== null && deck.length > 0 && run.length > 0 && !run[run.length - 1].joke && random() < JOKE_CHANCE;
+  // Each supporter slot (a name, or the call to become the first supporter)
+  // may be followed by a joke, and after MAX_GAP slots in a row it must be:
+  // so 1 to MAX_GAP slots between jokes, the seam into the next run (which
+  // opens with the lead) included, while the deck lasts.
+  let gap = 0;
+  let slot = 0;
   do {
-    if (names.length) {
-      for (const n of names) {
-        push({ text: n });
-        if (joke()) push({ text: deck.pop()!, joke: true });
-      }
-    } else {
-      push(joke() ? { text: deck.pop()!, joke: true } : { text: empty });
+    push({ text: names.length ? names[slot++ % names.length] : empty });
+    gap++;
+    if (random && deck.length && (gap >= MAX_GAP || random() < JOKE_CHANCE)) {
+      push({ text: deck.pop()!, joke: true });
+      gap = 0;
     }
-  } while (cells < minCells);
+  } while (cells < minCells || run[run.length - 1].joke);
   return { run, cells };
 }
 
 /**
- * The hero's news crawl (md and up): libfpv's supporters going by along the
+ * The hero's news crawl: libfpv's supporters going by along the
  * bottom of the goggles, in the OSD font, like a TV channel's, with a libfpv
  * anecdote now and then. It leads to the Support section.
  *
- * The crawl moves by transform alone (the compositor's work, no repaint), so
- * it keeps moving on the slow screens that calm the goggles; only with
- * reduced motion does it hold still.
+ * The crawl moves a whole cell at a time, as an OSD redraws its grid. It
+ * moves by transform alone (the compositor's work, no repaint), so it keeps
+ * moving on the slow screens that calm the goggles; only with reduced motion
+ * does it hold still.
  */
 export function SupportersTicker({ names }: { names: string[] }) {
   const t = useTranslations("hero.supporters");
@@ -128,8 +119,8 @@ export function SupportersTicker({ names }: { names: string[] }) {
 
   // As the page loads, the opening joke is on screen from its first letter:
   // whole and as far right as it fits (so it stays whole longest), or, when
-  // longer than the room, just past the left fade with its end cut off until
-  // the crawl brings it in. The crawl starts part way through its loop (a
+  // longer than the room, starting at leadStart with its end cut off, coming
+  // in as the crawl moves (held still, just past the left fade). The crawl starts part way through its loop (a
   // negative delay), or, held still, is shifted there. Either way the lead is
   // the second run's, so the first run's end fills the bar to its left.
   const view = useRef<HTMLSpanElement>(null);
@@ -143,9 +134,16 @@ export function SupportersTicker({ names }: { names: string[] }) {
     const half = tr.scrollWidth / 2; // one run
     const cell = lead.offsetHeight * (2 / 3); // an OSD cell is 2/3 of its height
     // between the fades (2.5% and 94%), a cell clear of each
-    const start = Math.max(width * 0.025 + cell, width * 0.94 - cell - lead.offsetWidth);
+    const left = width * 0.025 + cell;
+    const whole = width * 0.94 - cell - lead.offsetWidth;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // held still, a long lead never comes in: show as much of it as fits
+    const start = whole >= left ? whole : still ? left : width * leadStart(width);
+    // block by block, like a real OSD: one step a cell (in the fallback font,
+    // which isn't on the grid, about one)
+    tr.style.animationTimingFunction = `steps(${Math.max(1, Math.round(half / cell))})`;
     // the CSS stops every animation with reduced motion: then the inline transform shows
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (still) {
       tr.style.transform = `translate3d(${start - half}px,0,0)`;
       tr.style.animationDelay = "";
     } else {
@@ -159,7 +157,7 @@ export function SupportersTicker({ names }: { names: string[] }) {
     <a
       href="#support"
       aria-label={names.length ? t("aria", { names: names.join(", ") }) : t("ariaEmpty")}
-      className="group absolute inset-x-0 bottom-0 z-10 hidden h-[1.6em] items-stretch overflow-hidden border-t border-white/10 bg-black/60 text-[18px] text-white md:flex xl:text-[27px]"
+      className="group absolute inset-x-0 bottom-0 z-10 flex h-[1.6em] items-stretch overflow-hidden border-t border-white/10 bg-black/60 text-[18px] text-white xl:text-[27px]"
     >
       <span
         ref={view}
@@ -191,24 +189,6 @@ export function SupportersTicker({ names }: { names: string[] }) {
           ))}
         </span>
       </span>
-    </a>
-  );
-}
-
-/**
- * On phones, where a crawl would fight the channel dial for room: one
- * supporter at a time as the feed's pilot, the OSD's pilot name element,
- * passing to the next on every channel hop (`hop`).
- */
-export function SupporterPilot({ names, hop, className }: { names: string[]; hop: number; className?: string }) {
-  const t = useTranslations("hero.supporters");
-  const name = names.length ? names[hop % names.length] : t("you");
-  const shown = name.length > PILOT_CELLS ? `${name.slice(0, PILOT_CELLS - 2)}..` : name;
-  return (
-    // the OSD around it is hidden from screen readers; the Support section lists the names
-    <a href="#support" tabIndex={-1} className={cn("pointer-events-auto inline-flex items-center gap-[0.6667em]", className)}>
-      <OsdText text={t("pilot")} className="opacity-70" />
-      <OsdText key={name} text={shown} className="animate-in fade-in-0 duration-300" />
     </a>
   );
 }

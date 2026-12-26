@@ -26,8 +26,6 @@
     "scroll": "Aller aux jeux",
     "supporters": {
       "empty": "Devenez le premier soutien",
-      "pilot": "Pilote",
-      "you": "Vous ?",
       "aria": "Les soutiens de libfpv sur Patreon : {names}",
       "ariaEmpty": "Devenez le premier soutien de libfpv sur Patreon",
       "jokes": [

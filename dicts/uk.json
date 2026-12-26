@@ -26,8 +26,6 @@
     "scroll": "До ігор",
     "supporters": {
       "empty": "Станьте першим, хто підтримав",
-      "pilot": "Пілот",
-      "you": "Ви?",
       "aria": "Ті, хто підтримує libfpv на Patreon: {names}",
       "ariaEmpty": "Станьте першим, хто підтримав libfpv на Patreon",
       "jokes": [
