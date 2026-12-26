@@ -107,10 +107,11 @@ function buildRun(names: string[], empty: string, jokes: string[], page: { seed:
  * bottom of the goggles, in the OSD font, like a TV channel's, with a libfpv
  * anecdote now and then. It leads to the Support section.
  *
- * The crawl moves by transform alone (the compositor's work, no repaint). On
- * slow screens (calm) and with reduced motion it holds still.
+ * The crawl moves by transform alone (the compositor's work, no repaint), so
+ * it keeps moving on the slow screens that calm the goggles; only with
+ * reduced motion does it hold still.
  */
-export function SupportersTicker({ names, calm }: { names: string[]; calm: boolean }) {
+export function SupportersTicker({ names }: { names: string[] }) {
   const t = useTranslations("hero.supporters");
   // In Ukrainian the whole crawl is in the fallback font: most of it is
   // Cyrillic, which the OSD font can't draw, and Latin names or game titles
@@ -129,7 +130,8 @@ export function SupportersTicker({ names, calm }: { names: string[]; calm: boole
   // whole and as far right as it fits (so it stays whole longest), or, when
   // longer than the room, just past the left fade with its end cut off until
   // the crawl brings it in. The crawl starts part way through its loop (a
-  // negative delay), or, held still, is shifted there.
+  // negative delay), or, held still, is shifted there. Either way the lead is
+  // the second run's, so the first run's end fills the bar to its left.
   const view = useRef<HTMLSpanElement>(null);
   const track = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -142,16 +144,16 @@ export function SupportersTicker({ names, calm }: { names: string[]; calm: boole
     const cell = lead.offsetHeight * (2 / 3); // an OSD cell is 2/3 of its height
     // between the fades (2.5% and 94%), a cell clear of each
     const start = Math.max(width * 0.025 + cell, width * 0.94 - cell - lead.offsetWidth);
-    const still = calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still) {
-      tr.style.transform = `translate3d(${start}px,0,0)`;
+    // the CSS stops every animation with reduced motion: then the inline transform shows
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      tr.style.transform = `translate3d(${start - half}px,0,0)`;
       tr.style.animationDelay = "";
     } else {
       // the second run's lead (at `half`) ends up at `start`
       tr.style.transform = "";
       tr.style.animationDelay = `${-((half - start) / half) * (cells / CELLS_PER_SECOND)}s`;
     }
-  }, [run, cells, calm]);
+  }, [run, cells]);
 
   return (
     <a
@@ -166,16 +168,13 @@ export function SupportersTicker({ names, calm }: { names: string[]; calm: boole
       >
         <span
           ref={track}
-          className={cn(
-            "flex w-max shrink-0 will-change-transform group-hover:[animation-play-state:paused]",
-            !calm && "animate-drift",
-          )}
-          style={calm ? undefined : { animationDuration: `${cells / CELLS_PER_SECOND}s` }}
+          className="flex w-max shrink-0 animate-drift will-change-transform group-hover:[animation-play-state:paused]"
+          style={{ animationDuration: `${cells / CELLS_PER_SECOND}s` }}
         >
           {[0, 1].map((copy) => (
             <span key={copy} className="flex items-center">
               {run.map((item, i) => (
-                <span key={i} className="flex items-center" data-lead={item.lead && (copy === 1 || calm) ? "" : undefined}>
+                <span key={i} className="flex items-center" data-lead={item.lead && copy === 1 ? "" : undefined}>
                   <OsdText
                     text={item.text}
                     fallback={fallback}

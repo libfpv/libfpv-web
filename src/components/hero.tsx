@@ -472,7 +472,7 @@ export default function Hero({ stars, supporters }: { stars: number | null; supp
         <ArrowDown className="size-6" />
       </a>
 
-      {supporters && <SupportersTicker names={supporters} calm={calm} />}
+      {supporters && <SupportersTicker names={supporters} />}
 
     </section>
   );
