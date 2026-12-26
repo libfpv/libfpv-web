@@ -11,7 +11,7 @@ export default function Footer() {
   const t = useTranslations("footer");
   return (
     <footer className="border-t bg-card/40">
-      <div className="container grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="container grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Image
             src="/libfpv-logo.svg"

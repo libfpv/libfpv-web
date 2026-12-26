@@ -36,7 +36,7 @@ function Hero({ game, release }: { game: Game; release: Release | null }) {
     <section id="top" className="relative isolate overflow-hidden bg-black text-white">
       <VideoSync>
         <FeedBackdrop media={game.media} follow />
-        <div className="container grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-36">
+        <div className="container grid grid-cols-1 items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24 lg:pt-36">
           <div>
             <nav aria-label={t("breadcrumb")} className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-white/60">
               <Link href="/games" className="transition hover:text-white">
@@ -196,7 +196,7 @@ function World({ game }: { game: Game }) {
           title={t.rich("title", { ...tags, game: game.short })}
           description={t.rich("description", { ...tags, game: game.short })}
         />
-        <div className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2">
+        <div className="mx-auto mt-12 grid grid-cols-1 max-w-5xl gap-4 sm:grid-cols-2">
           {highlights.map((_, i) => (
             <Reveal key={i} delay={(i % 2) * 80}>
               <div className="flex h-full gap-4 rounded-2xl border bg-card/70 p-5 shadow-sm backdrop-blur">
@@ -231,7 +231,7 @@ function Features({ game }: { game: Game }) {
             game: game.short,
           })}
         />
-        <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid grid-cols-1 max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((f, i) => {
             const pending = f.pending?.includes(game.id);
             const absent = f.absent?.includes(game.id);
@@ -403,7 +403,7 @@ function DownloadCard({ game, release }: { game: Game; release: Release | null }
         )}
       </div>
 
-      <div className="mt-8 grid gap-3">
+      <div className="mt-8 grid grid-cols-1 gap-3">
         {release.runtime && <RuntimeDownload runtime={release.runtime} />}
         {release.files.map((f) => (
           <DownloadLink
@@ -418,9 +418,14 @@ function DownloadCard({ game, release }: { game: Game; release: Release | null }
             </div>
             <div className="min-w-0 flex-1">
               <div className="font-semibold">{t("for", { platform: platform(f.platform) })}</div>
-              <div className="truncate font-mono text-xs text-muted-foreground">
+              <div className="font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">
                 {f.file}
-                {f.size !== undefined && ` · ${formatSize(locale, f.size)}`}
+                {f.size !== undefined && (
+                  <>
+                    {" · "}
+                    <span className="whitespace-nowrap">{formatSize(locale, f.size)}</span>
+                  </>
+                )}
               </div>
               {f.sha256 && (
                 <div className="truncate font-mono text-[11px] text-muted-foreground/80" title={f.sha256}>
@@ -508,7 +513,7 @@ function Controls({ game }: { game: Game }) {
         </div>
         <h3 className="text-xl font-bold tracking-tight">{t("title")}</h3>
       </div>
-      <dl className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+      <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
         {game.controls.map((c) => {
           const launch = c.keys.includes("F7");
           return (
@@ -552,7 +557,7 @@ function DownloadSection({ game, release }: { game: Game; release: Release | nul
           title={t.rich(release || game.hosted ? "title" : "titleSource", { ...tags, game: game.short })}
           description={t.rich(game.runtime ? "descriptionRuntime" : game.hosted ? "descriptionHosted" : "description", tags)}
         />
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <div className="mx-auto mt-12 grid grid-cols-1 max-w-6xl gap-6 lg:grid-cols-[1.3fr_1fr]">
           <Reveal>
             <DownloadCard game={game} release={release} />
           </Reveal>
@@ -577,7 +582,7 @@ function MoreGames({ game }: { game: Game }) {
     <section className="relative py-20 lg:py-28">
       <div className="container">
         <SectionHeading eyebrow={t("eyebrow")} title={t.rich("title", tags)} />
-        <div className="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-3">
+        <div className="mx-auto mt-12 grid grid-cols-1 max-w-6xl gap-5 md:grid-cols-3">
           {others.map((g, j) => (
             <Reveal key={g.id} delay={j * 80}>
               <GameCard game={g} />

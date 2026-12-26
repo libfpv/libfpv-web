@@ -26,7 +26,7 @@ export default function OpenSource({ stars }: { stars: number | null }) {
             <div className="glow-blob -left-20 -top-20 h-80 w-80 opacity-80" />
             <div className="glow-blob -bottom-24 right-0 h-96 w-96 opacity-60" />
 
-            <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
               <div>
                 <p className="font-osd text-xl uppercase tracking-[0.2em] text-bf">{t("eyebrow")}</p>
                 <h2 className="mt-3 text-balance text-4xl font-extrabold tracking-tight lg:text-5xl">
@@ -40,7 +40,11 @@ export default function OpenSource({ stars }: { stars: number | null }) {
                   <Button asChild size="lg">
                     <a href={links.github} target="_blank" rel="noreferrer">
                       <GithubIcon className="size-5" />
-                      hammerill/libfpv
+                      <span>
+                        hammerill/
+                        <wbr />
+                        libfpv
+                      </span>
                       <StarCount stars={stars} className="bg-primary-foreground/15" />
                       <ArrowUpRight />
                     </a>
@@ -60,7 +64,7 @@ export default function OpenSource({ stars }: { stars: number | null }) {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {points.map((p, i) => (
                   <Reveal key={p.id} delay={i * 80}>
                     <div className="h-full rounded-2xl border bg-background/60 p-5 backdrop-blur">

@@ -34,10 +34,10 @@ export default function RuntimeDownload({
     return (
       <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", className)}>
         <Button asChild size="lg" className="bg-rt text-rt-foreground hover:bg-rt/90">
-          <a href={runtime.url}>
+          <a href={runtime.url} title={label}>
             <Download />
-            {label}
-            {runtime.size !== undefined && <span className="font-normal opacity-70">{formatSize(locale, runtime.size)}</span>}
+            <span className="truncate">{label}</span>
+            {runtime.size !== undefined && <span className="whitespace-nowrap font-normal opacity-70">{formatSize(locale, runtime.size)}</span>}
           </a>
         </Button>
         <span className="text-sm text-white/70">
@@ -63,9 +63,14 @@ export default function RuntimeDownload({
           <span className="font-semibold">{t("name")}</span>
           <span className="rounded-full bg-rt/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-rt">{t("badge")}</span>
         </div>
-        <div className="truncate font-mono text-xs text-muted-foreground">
+        <div className="font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">
           {label}
-          {runtime.size !== undefined && ` · ${formatSize(locale, runtime.size)}`}
+          {runtime.size !== undefined && (
+            <>
+              {" · "}
+              <span className="whitespace-nowrap">{formatSize(locale, runtime.size)}</span>
+            </>
+          )}
         </div>
         <div className="text-xs text-muted-foreground/80">{hint}</div>
       </div>

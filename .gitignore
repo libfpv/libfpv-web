@@ -13,3 +13,6 @@ npm-debug.log*
 next-env.d.ts
 # the VPS checkout keeps LIBFPV_DOWNLOADS here (docker-compose.yml)
 /.env
+# the layout test's output (tests/layout.spec.ts)
+/test-results/
+/playwright-report/

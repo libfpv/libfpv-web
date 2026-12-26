@@ -98,10 +98,10 @@ export default async function InstallPage({ params }: Props) {
               <div className={release.runtime ? "mt-4 flex flex-wrap items-center gap-4" : "mt-8 flex flex-wrap items-center gap-4"}>
                 {release.files.map((f) => (
                   <Button key={f.file} asChild size="lg" className="bg-white text-black hover:bg-white/90">
-                    <a href={f.url}>
+                    <a href={f.url} title={f.file}>
                       <Download />
-                      {f.file}
-                      {f.size !== undefined && <span className="font-normal text-black/60">{formatSize(locale, f.size)}</span>}
+                      <span className="truncate">{f.file}</span>
+                      {f.size !== undefined && <span className="whitespace-nowrap font-normal text-black/60">{formatSize(locale, f.size)}</span>}
                     </a>
                   </Button>
                 ))}

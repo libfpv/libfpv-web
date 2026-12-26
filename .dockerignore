@@ -16,3 +16,7 @@ Dockerfile
 docker-compose.yml
 README.md
 scripts
+tests
+playwright.config.ts
+test-results
+playwright-report

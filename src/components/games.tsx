@@ -51,7 +51,7 @@ function GameRow({ game, index }: { game: Game; index: number }) {
   const steps = game.webSteps?.map((keys, i) => ({ keys, text: td(`steps.${i}`) }));
   return (
     <article id={`game-${game.id}`} className="scroll-mt-24">
-      <div className={cn("grid items-center gap-8 lg:grid-cols-2 lg:gap-16")}>
+      <div className={cn("grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16")}>
         <Reveal className={cn(flipped && "lg:order-2")}>
           {game.webBuild ? (
             <WebBuild url={game.webBuild} title={game.title} steps={steps}>
