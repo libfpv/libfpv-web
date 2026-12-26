@@ -35,7 +35,7 @@ export default function SupportersWall({ names }: { names: string[] }) {
         </div>
 
         {/* OSD corners */}
-        <div aria-hidden className="flex items-center justify-between gap-4 text-[18px]">
+        <div aria-hidden className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[18px]">
           <span className="flex items-center gap-[0.4em]">
             <span className="inline-block size-[0.45em] animate-blink rounded-full bg-patreon" />
             <OsdText text={t("osd")} />

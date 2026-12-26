@@ -36,7 +36,7 @@ export default function Support({ supporters }: { supporters: string[] | null })
           description={t.rich("description", tags)}
         />
 
-        <div className="mx-auto mt-16 grid max-w-6xl gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div className="mx-auto mt-16 grid grid-cols-1 max-w-6xl gap-6 lg:grid-cols-[1.5fr_1fr]">
           {/* Patreon */}
           <Reveal>
             <div className="relative h-full overflow-hidden rounded-[2rem] border border-patreon/30 bg-card p-8 shadow-[0_2rem_6rem_-2rem_rgba(255,66,77,0.35)] sm:p-10">
@@ -54,7 +54,7 @@ export default function Support({ supporters }: { supporters: string[] | null })
                 </span>
               </div>
 
-              <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+              <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {perks.map((p) => (
                   <li key={p.id} className={`flex gap-4 ${p.wide ? "sm:col-span-2" : ""}`}>
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-background">

@@ -74,7 +74,7 @@ const components: Components = {
     </pre>
   ),
   code: ({ className, children }) => (
-    <code className={cn("rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.9em]", className)}>{children}</code>
+    <code className={cn("rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.9em] [overflow-wrap:anywhere]", className)}>{children}</code>
   ),
   table: ({ children }) => (
     <div className="mt-4 overflow-x-auto rounded-xl border">

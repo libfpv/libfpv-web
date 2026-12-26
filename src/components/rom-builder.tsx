@@ -209,7 +209,7 @@ function PlatformPicker({ game, value, onChange }: { game: GameInfo; value: Buil
   const t = useTranslations("romBuild.platforms");
   const platforms = Object.keys(game.romBuild.platforms) as BuildPlatform[];
   return (
-    <div role="radiogroup" className="mt-4 grid gap-3 sm:grid-cols-2">
+    <div role="radiogroup" className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
       {platforms.map((p) => {
         const Icon = ICONS[p];
         const on = value === p;
@@ -300,7 +300,7 @@ function BuildForm({ game, onStarted }: { game: GameInfo; onStarted: (r: Ref, pl
   const ready = check.status === "ok" && platform !== null && progress === null;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <Card>
         <StepTitle n={1}>{t("steps.rom")}</StepTitle>
         <RomDrop game={game} check={check} onFile={onFile} />
@@ -344,7 +344,7 @@ function RecentBuilds({ recent }: { recent: Recent[] }) {
   return (
     <div className="rounded-2xl border bg-background/60 p-5">
       <h3 className="text-sm font-semibold">{t("recent")}</h3>
-      <ul className="mt-2 grid gap-1 text-sm">
+      <ul className="mt-2 grid grid-cols-1 gap-1 text-sm">
         {recent.map((r) => (
           <li key={r.id}>
             <a href={`#${r.id}.${r.key}`} className="underline-offset-4 hover:underline">
@@ -414,7 +414,7 @@ function Steps({ job }: { job: Job }) {
   const t = useTranslations("romBuild.status.steps");
   const current = job.state === "queued" ? -1 : Math.max(0, STEPS.indexOf((job.step ?? "start") as (typeof STEPS)[number]));
   return (
-    <ol className="mt-6 grid gap-2.5">
+    <ol className="mt-6 grid grid-cols-1 gap-2.5">
       {STEPS.map((s, i) => {
         const done = job.state === "done" || i < current;
         const now = job.state === "building" && i === current;
@@ -471,7 +471,7 @@ function Install({ game, platform }: { game: GameInfo; platform: BuildPlatform }
   return (
     <div className="mt-8 border-t pt-6">
       <h3 className="text-lg font-bold tracking-tight">{t("title")}</h3>
-      <ol className="mt-4 grid gap-3">
+      <ol className="mt-4 grid grid-cols-1 gap-3">
         {steps.map((_, i) => (
           <li key={i} className="flex gap-3 leading-6">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full border bg-background text-xs font-semibold">{i + 1}</span>

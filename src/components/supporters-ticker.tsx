@@ -162,6 +162,7 @@ export function SupportersTicker({ names }: { names: string[] }) {
       <span
         ref={view}
         aria-hidden
+        data-layout-clip
         className="relative flex min-w-0 flex-1 items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_2.5%,black_94%,transparent)]"
       >
         <span

@@ -78,7 +78,7 @@ export default function Modders() {
         />
 
         {/* pipeline */}
-        <div className="mx-auto mt-14 grid max-w-5xl items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <div className="mx-auto mt-14 grid grid-cols-1 max-w-5xl items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
           {steps.map((s, i) => (
             <div key={s.id} className="contents">
               <Reveal delay={i * 120}>
@@ -116,7 +116,7 @@ export default function Modders() {
             </div>
           </Reveal>
 
-          <div className="grid gap-3">
+          <div className="grid grid-cols-1 gap-3">
             {docs.map((d, i) => (
               <Reveal key={d.id} delay={i * 80}>
                 <a

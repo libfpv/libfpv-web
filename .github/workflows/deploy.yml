@@ -1,4 +1,4 @@
-# Lints and builds on every push/PR; on main, redeploys https://libfpv.com.
+# Lints, builds and runs the layout test on every push/PR; on main, redeploys https://libfpv.com.
 # The VPS accepts the deploy key only to run /usr/local/bin/deploy-libfpv-web
 # (as kyrylo): fetch main into ~/dockers/docker-libfpv, rebuild, restart.
 name: Deploy
@@ -30,6 +30,18 @@ jobs:
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+      # Every page in every language must fit every screen (AGENTS.md, "Fits
+      # every screen"): served from this build with `npm start`.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:layout
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: layout-test-results
+          path: test-results/
+          retention-days: 7
 
   # Some runners' IPs can't reach the VPS at all (their packets are dropped on
   # the way), and a runner keeps its IP. So each try is its own job, which gets
