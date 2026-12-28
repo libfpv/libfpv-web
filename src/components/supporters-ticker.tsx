@@ -50,7 +50,8 @@ const noSubscribe = () => () => {};
  * from the integrations' logs turn up between them, with 1 to MAX_GAP
  * names (or calls to become the first supporter) between two jokes. The run
  * opens with a joke (`lead`), which is on screen from its first letter as
- * the page loads. No seed (the server's render and the first one in the browser): no
+ * the page loads. With no supporters yet, a joke follows every call to become
+ * the first one, so it never shows twice in a row. No seed (the server's render and the first one in the browser): no
  * jokes.
  */
 function buildRun(names: string[], empty: string, jokes: string[], page: { seed: number } | null) {
@@ -78,13 +79,16 @@ function buildRun(names: string[], empty: string, jokes: string[], page: { seed:
   // Each supporter slot (a name, or the call to become the first supporter)
   // may be followed by a joke, and after MAX_GAP slots in a row it must be:
   // so 1 to MAX_GAP slots between jokes, the seam into the next run (which
-  // opens with the lead) included, while the deck lasts.
+  // opens with the lead) included, while the deck lasts. With no supporters
+  // yet, the call to become the first one never shows twice in a row: a joke
+  // follows each one.
+  const maxGap = names.length ? MAX_GAP : 1;
   let gap = 0;
   let slot = 0;
   do {
     push({ text: names.length ? names[slot++ % names.length] : empty });
     gap++;
-    if (random && deck.length && (gap >= MAX_GAP || random() < JOKE_CHANCE)) {
+    if (random && deck.length && (gap >= maxGap || random() < JOKE_CHANCE)) {
       push({ text: deck.pop()!, joke: true });
       gap = 0;
     }
