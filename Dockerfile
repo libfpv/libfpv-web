@@ -5,7 +5,12 @@ FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# npm silently skips optional packages it fails to download, including the
+# native compiler `next build` needs. Check it loads, so a bad install isn't cached.
+RUN for i in 1 2 3; do \
+      npm ci && node -e "require('@next/swc-linux-' + process.arch + '-musl')" && exit 0; \
+      sleep 5; \
+    done; exit 1
 
 # ---- build: compile the standalone Next.js server ----
 FROM node:24-alpine AS build
