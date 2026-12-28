@@ -65,7 +65,10 @@ function load() {
       if (!s || typeof s !== "object") continue;
       const files: Record<string, number> = {};
       if (s.files && typeof s.files === "object") {
-        for (const d of game.downloads ?? []) files[d.file] = count((s.files as Record<string, unknown>)[d.file]);
+        const old = s.files as Record<string, unknown>;
+        for (const d of game.downloads ?? []) {
+          files[d.file] = [d.file, ...(d.formerFiles ?? [])].reduce((n, f) => n + count(old[f]), 0);
+        }
       }
       store.data[game.id] = { views: count(s.views), downloads: count(s.downloads), files };
     }

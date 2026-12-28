@@ -27,7 +27,16 @@ function isStart(req: Request) {
 export async function GET(req: Request, { params }: { params: Promise<{ id: string; file: string }> }) {
   const { id, file } = await params;
   const game = getGame(id);
-  if (!game || !isDownload(game, file)) return notFound();
+  if (!game) return notFound();
+  if (!isDownload(game, file)) {
+    // a file's old name (`formerFiles`): to its current one, counted there
+    const renamed = game.downloads?.find((d) => d.formerFiles?.includes(file));
+    if (!renamed) return notFound();
+    return new Response(null, {
+      status: 301,
+      headers: { Location: `/downloads/${game.id}/${encodeURIComponent(renamed.file)}` },
+    });
+  }
 
   if (!game.hosted) {
     if (!game.repo) return notFound();

@@ -14,6 +14,11 @@ export type Download = {
   file: string;
   /** Which system it is for (a key of games.platforms in the dicts, or shown as is). */
   platform: string;
+  /**
+   * Names the file had before: their /downloads/<id>/<name> links redirect to
+   * this one, and their download counts are added to its count.
+   */
+  formerFiles?: string[];
 };
 
 /** A system libfpv.com can build a mod for from the player's own ROM (`romBuild`). */
@@ -231,7 +236,7 @@ export const games: Game[] = [
     video: "https://www.youtube.com/watch?v=S2A94sSzhZg",
     channel: "R4",
     pilot: "your car",
-    downloads: [{ file: "beamng-fpv.zip", platform: "Windows" }],
+    downloads: [{ file: "libfpv.zip", platform: "Windows", formerFiles: ["beamng-fpv.zip"] }],
     controls: [
       { keys: ["F7"], action: "launchCar" },
       { keys: ["F"], action: "backCar" },
