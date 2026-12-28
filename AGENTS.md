@@ -1,3 +1,12 @@
+## Node: `nvm use` first
+
+Run `nvm use` in this folder before any `node`, `npm` or `npx` command: it picks
+the version in `.nvmrc`. An agent's shell keeps nothing between commands, so put
+it in the same one (`nvm use && npm run test:layout`). On another version, such
+as a Node 27 alpha, the dev server answers every page with
+`headers.hasOwnProperty is not a function`, and the layout test times out
+waiting for it.
+
 ## Clip posters
 
 Every clip's poster, `public/games/<media>.jpg`, must be the clip's exact first
@@ -49,6 +58,15 @@ reuses a running `npm run dev` on `PORT` (default 3000) or starts one; CI runs
 it on the production build before deploying. Run it after changing the UI; a
 new page outside /games/<id> goes in its list. For visual design work use the
 `frontend-design` skill (the plugin is enabled in `.claude/settings.json`).
+
+## Wording: "a radio", never "your own radio"
+
+Never write "your own radio" (or "your own transmitter"), nor a title that
+stresses that the player owns one ("Your radio, your gamepad"): write "a radio".
+The same goes for the translations ("une radio", not "votre propre radio";
+"апаратура", not "ваша власна апаратура"). Other "your own X" is fine where the
+ownership is the point ("your own driving"), and so is a plain "your radio" in
+instructions.
 
 ## Editing this file
 

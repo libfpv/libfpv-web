@@ -496,7 +496,7 @@
         "body": "Not a lookalike: the real Betaflight 2025.12 runs inside the game through SimITL. Rates, modes, filters, arming, air mode and turtle mode behave as on your quad, so the habits carry over to the real one. Paste a diff all from your drone, or connect Betaflight Configurator (desktop builds)."
       },
       "radio": {
-        "title": "Your radio, your gamepad",
+        "title": "A radio or a gamepad",
         "body": "Plug in your transmitter in USB joystick mode. A setup wizard maps arm, angle, beeper, turtle, air mode and OSD disable. Mods can put the game's own actions on your switches too. Gamepad and keyboard work as well."
       },
       "stand-in": {

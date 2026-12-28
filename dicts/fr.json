@@ -496,7 +496,7 @@
         "body": "Pas une imitation<nbsp></nbsp>: le vrai Betaflight 2025.12 tourne dans le jeu grâce à SimITL. Rates, modes, filtres, armement, air mode et turtle mode se comportent comme sur votre quad, donc les réflexes se transfèrent au vrai. Collez un diff all de votre drone, ou connectez Betaflight Configurator (versions desktop)."
       },
       "radio": {
-        "title": "Votre radio, votre manette",
+        "title": "Une radio ou une manette",
         "body": "Branchez votre radiocommande en mode joystick USB. Un assistant associe armement, angle, beeper, turtle, air mode et désactivation de l’OSD. Les mods peuvent aussi mettre les actions du jeu sur vos interrupteurs. La manette et le clavier marchent aussi."
       },
       "stand-in": {
