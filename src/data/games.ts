@@ -224,6 +224,7 @@ export const games: Game[] = [
     short: "BeamNG",
     repoName: "beamng-fpv",
     hosted: true,
+    runtime: true,
     media: "beamng",
     platforms: ["Windows"],
     status: "playable",

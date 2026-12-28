@@ -458,8 +458,8 @@
         "Water drowns the props, and Y moves your car right under the drone, so you drive off from wherever you flew"
       ],
       "requirements": [
-        "BeamNG.drive 0.40 on PC (Steam)",
-        "Nothing else to install: the ZIP has the mod and the drone's program, libfpv included",
+        "BeamNG.drive 0.41 on PC (Steam)",
+        "The libfpv runtime, 1.14.0 or newer: start its libfpv bridge from the Start menu before you play",
         "Windows 10 or 11"
       ]
     }

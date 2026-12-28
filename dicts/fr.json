@@ -458,8 +458,8 @@
         "L’eau noie les hélices, et Y amène votre voiture juste sous le drone, pour repartir de là où vous avez volé"
       ],
       "requirements": [
-        "BeamNG.drive 0.40 sur PC (Steam)",
-        "Rien d’autre à installer<nbsp></nbsp>: le ZIP contient le mod et le programme du drone, libfpv compris",
+        "BeamNG.drive 0.41 sur PC (Steam)",
+        "Le runtime libfpv, version 1.14.0 ou plus récente<nbsp></nbsp>: lancez son libfpv bridge depuis le menu Démarrer avant de jouer",
         "Windows 10 ou 11"
       ]
     }
