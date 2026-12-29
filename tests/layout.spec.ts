@@ -138,6 +138,10 @@ for (const locale of locales) {
   for (const path of pages) {
     test(`${locale} ${path} fits every screen`, async ({ page, context, baseURL }) => {
       await context.addCookies([{ name: "NEXT_LOCALE", value: locale, url: baseURL! }]);
+      // Only this server: the analytics script is on the VPS, which some CI
+      // runners can't reach, and a request that hangs holds back `load`.
+      const { origin } = new URL(baseURL!);
+      await context.route((url) => /^https?:$/.test(url.protocol) && url.origin !== origin, (route) => route.abort());
       const found: string[] = [];
       for (const vp of viewports) {
         await page.setViewportSize({ width: vp.width, height: vp.height });
