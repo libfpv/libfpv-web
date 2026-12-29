@@ -217,6 +217,7 @@ export const games: Game[] = [
     media: "rdr2",
     platforms: ["Windows"],
     status: "playable",
+    video: "https://www.youtube.com/watch?v=9Yr9XNFoRRg",
     channel: "R3",
     pilot: "Arthur",
     downloads: [{ file: "rdr2-fpv.zip", platform: "Windows" }],
