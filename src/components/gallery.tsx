@@ -2,16 +2,17 @@
 /* eslint-disable @next/next/no-img-element -- small stills and YouTube thumbnails, shown as is */
 
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
-import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, Play, X, Youtube } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import type { VideoAuthor } from "@/data/games";
 import { cn } from "@/lib/utils";
 import GameVideo from "@/components/game-video";
 
 export type GalleryItem =
   | { kind: "clip"; media: string }
   | { kind: "image"; src: string }
-  | { kind: "youtube"; id: string };
+  | { kind: "youtube"; id: string; /** Its author, if it isn't libfpv's own video. */ by?: VideoAuthor };
 
 function Thumb({ item, title }: { item: GalleryItem; title: string }) {
   if (item.kind === "clip") return <GameVideo media={item.media} title={title} />;
@@ -137,7 +138,20 @@ function Viewer({
         )}
       >
         <div className="flex h-12 items-center justify-between gap-3 pl-4 pr-0.5">
-          <span className="osd-text truncate text-xl">{title}</span>
+          <span className="osd-text min-w-0 flex-1 truncate text-xl">{title}</span>
+          {item.kind === "youtube" && item.by && (
+            <a
+              href={item.by.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t("videoBy", { author: item.by.name })}
+              className="flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+            >
+              <Youtube className="size-4" aria-hidden />
+              <span className="sm:hidden">{item.by.name}</span>
+              <span className="hidden sm:inline">{t("videoBy", { author: item.by.name })}</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={close}
@@ -174,12 +188,15 @@ export default function Gallery({ items, game }: { items: GalleryItem[]; game: s
   const t = useTranslations("gallery");
   const [open, setOpen] = useState<number | null>(null);
   const hasVideo = items.some((x) => x.kind === "youtube");
+  const credits = items.flatMap((x) => (x.kind === "youtube" && x.by ? [x.by] : []));
 
   const label = (item: GalleryItem, i: number) =>
     item.kind === "clip"
       ? t("clip", { game })
       : item.kind === "youtube"
-        ? t("video", { game })
+        ? item.by
+          ? t("videoCredited", { game, author: item.by.name })
+          : t("video", { game })
         : t("still", { game, n: items.slice(0, i + 1).filter((x) => x.kind === "image").length });
 
   const step = useCallback(
@@ -213,11 +230,25 @@ export default function Gallery({ items, game }: { items: GalleryItem[]; game: s
               </span>
             )}
             <span aria-hidden className="osd-text pointer-events-none absolute bottom-1.5 left-2.5 text-base sm:text-lg">
-              {item.kind === "clip" ? "● LIVE" : item.kind === "youtube" ? "VIDEO" : `IMG ${String(i).padStart(2, "0")}`}
+              {item.kind === "clip" ? "● LIVE" : item.kind === "youtube" ? (item.by ? `VIDEO · ${item.by.name}` : "VIDEO") : `IMG ${String(i).padStart(2, "0")}`}
             </span>
           </button>
         ))}
       </div>
+
+      {credits.map((by) => (
+        <p key={by.url} className="mt-4 text-center text-sm text-muted-foreground">
+          <a
+            href={by.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition hover:text-foreground"
+          >
+            <Youtube className="size-4 shrink-0" aria-hidden />
+            {t("videoBy", { author: by.name })}
+          </a>
+        </p>
+      ))}
 
       {open !== null && (
         <Viewer

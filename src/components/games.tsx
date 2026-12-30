@@ -110,7 +110,7 @@ function GameRow({ game, index }: { game: Game; index: number }) {
               <Button asChild variant="outline">
                 <a href={game.video} target="_blank" rel="noreferrer">
                   <Youtube />
-                  {t("watchVideo")}
+                  {game.videoBy ? t("watchVideoBy", { author: game.videoBy.name }) : t("watchVideo")}
                 </a>
               </Button>
             )}

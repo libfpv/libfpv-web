@@ -93,7 +93,7 @@ function Hero({ game, release }: { game: Game; release: Release | null }) {
                 <Button asChild size="lg" variant="glass">
                   <a href={game.video} target="_blank" rel="noreferrer">
                     <Youtube />
-                    {tg("watchVideo")}
+                    {game.videoBy ? tg("watchVideoBy", { author: game.videoBy.name }) : tg("watchVideo")}
                   </a>
                 </Button>
               )}
@@ -286,7 +286,7 @@ function GallerySection({ game }: { game: Game }) {
   const yt = game.video ? youtubeId(game.video) : null;
   const items: GalleryItem[] = [
     { kind: "clip", media: game.media },
-    ...(yt ? [{ kind: "youtube" as const, id: yt }] : []),
+    ...(yt ? [{ kind: "youtube" as const, id: yt, by: game.videoBy }] : []),
     ...(game.gallery ?? []).map((f) => ({ kind: "image" as const, src: `/gallery/${game.id}/${f}` })),
   ];
   return (

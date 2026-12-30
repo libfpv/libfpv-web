@@ -89,6 +89,7 @@
     "everyFeature": "Toutes les fonctionnalités",
     "get": "Télécharger {repo}",
     "watchVideo": "Voir la vidéo",
+    "watchVideoBy": "Voir la vidéo signée {author}",
     "clip": "{game} avec libfpv : extrait de gameplay",
     "platforms": {
       "Web": "Web"
@@ -477,6 +478,8 @@
   "gallery": {
     "clip": "{game} avec libfpv : extrait de gameplay",
     "video": "{game} avec libfpv : vidéo",
+    "videoCredited": "{game} avec libfpv : vidéo signée {author}",
+    "videoBy": "Vidéo signée {author}",
     "still": "{game} avec libfpv : image {n}",
     "open": "Ouvrir {item}",
     "close": "Fermer",

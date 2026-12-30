@@ -89,6 +89,7 @@
     "everyFeature": "Усі можливості",
     "get": "Завантажити {repo}",
     "watchVideo": "Дивитися відео",
+    "watchVideoBy": "Дивитися відео від {author}",
     "clip": "{game} з libfpv: уривок геймплею",
     "platforms": {
       "Web": "Веб"
@@ -477,6 +478,8 @@
   "gallery": {
     "clip": "{game} з libfpv: уривок геймплею",
     "video": "{game} з libfpv: відео",
+    "videoCredited": "{game} з libfpv: відео від {author}",
+    "videoBy": "Відео від {author}",
     "still": "{game} з libfpv: кадр {n}",
     "open": "Відкрити: {item}",
     "close": "Закрити",

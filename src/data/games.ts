@@ -48,6 +48,9 @@ export type RomBuild = {
 /** A default key and what it does: gamePage.controls.actions.<action> in dicts/*.json. */
 export type Control = { keys: string[]; action: string };
 
+/** The author of a video made by someone else, and their channel. */
+export type VideoAuthor = { name: string; url: string };
+
 export type Game = {
   /**
    * Also the game's page: /games/<id>. It is the mod's code without "-fpv"
@@ -99,6 +102,11 @@ export type Game = {
   platforms: string[];
   status: "playable" | "in development";
   video?: string;
+  /**
+   * Who made `video`, if it isn't libfpv's own: they are named, with a link to
+   * their channel, wherever the video is shown or linked.
+   */
+  videoBy?: VideoAuthor;
   /** VTX channel label shown on the clip, purely decorative. */
   channel: string;
   /** A playable web build (WASM), embedded in the game's slot on click. */
@@ -274,6 +282,8 @@ export const games: Game[] = [
     media: "gtaiv",
     platforms: ["Windows"],
     status: "playable",
+    video: "https://www.youtube.com/watch?v=BNvkuLsNn9w",
+    videoBy: { name: "ItsJackFPV", url: "https://www.youtube.com/@itsjackfpv" },
     channel: "R6",
     pilot: "Niko",
     downloads: [{ file: "gtaiv-fpv.zip", platform: "Windows" }],

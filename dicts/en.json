@@ -89,6 +89,7 @@
     "everyFeature": "Every feature",
     "get": "Get {repo}",
     "watchVideo": "Watch the video",
+    "watchVideoBy": "Watch {author}'s video",
     "clip": "{game} with libfpv: gameplay clip",
     "platforms": {
       "Web": "Web"
@@ -477,6 +478,8 @@
   "gallery": {
     "clip": "{game} with libfpv: gameplay clip",
     "video": "{game} with libfpv: video",
+    "videoCredited": "{game} with libfpv: video by {author}",
+    "videoBy": "Video by {author}",
     "still": "{game} with libfpv: still {n}",
     "open": "Open {item}",
     "close": "Close",
